@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, Download, FileText, Loader2, UploadCloud } from 'lucide-react'
 import { describeConvertError, validateFile } from '../lib/convertErrors.js'
+import wasmUrl from '@firecrawl/anydoc-wasm/anydoc_wasm_bg.wasm?url'
 
 let wasmPromise = null
 
 function loadWasm() {
   if (!wasmPromise) {
-    wasmPromise = import('@firecrawl/anydoc-wasm').then((module) => module.default())
+    wasmPromise = import('@firecrawl/anydoc-wasm').then((module) =>
+      module.default({ module_or_path: wasmUrl }),
+    )
   }
   return wasmPromise
 }
@@ -119,6 +122,23 @@ export default function Converter() {
           <span className="privacy-dot" aria-hidden="true" />
           Dosyanız yalnızca bu tarayıcıda işlenir — hiçbir yere gönderilmez.
         </span>
+      </div>
+
+      <div className="converter-info">
+        <p className="converter-info-title">Bu kutuda ne yapabilirsiniz?</p>
+        <ul>
+          <li>Dosyayı sürükleyip bırakın veya seçmek için tıklayın.</li>
+          <li>
+            Formatlar: doc, docx, odt, rtf, epub, pdf, ppt, pptx, xls, xlsx, ods, csv — en fazla 20
+            MB.
+          </li>
+          <li>Çıktı ham Markdown olarak gösterilir; Kopyala veya .md indir butonlarını kullanın.</li>
+          <li>Dosya adı, boyut, algılanan format, süre ve karakter sayısı gösterilir.</li>
+          <li>
+            Taranmış PDF, şifreli dosya ve desteklenmeyen formatlarda anlamlı hata mesajı verilir.
+          </li>
+          <li>Dosyanız yalnızca bu tarayıcıda işlenir; hiçbir yere gönderilmez.</li>
+        </ul>
       </div>
 
       {engine === 'loading' ? (

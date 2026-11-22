@@ -709,6 +709,35 @@ body {
   background: currentColor;
 }
 
+.converter-info {
+  margin-top: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.converter-info-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.converter-info ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.converter-info li + li {
+  margin-top: 2px;
+}
+
 .engine-note {
   display: inline-flex;
   align-items: center;
