@@ -38,9 +38,16 @@ try {
   assert.match(toolText, /ECC/)
   assert.match(toolText, /anydoc/)
   assert.equal(await page.locator('.tool-card').count(), 2)
-  assert.deepEqual(failures, [], `Sayfa hatası: ${failures.join(' | ')}`)
 
-  console.log('PASS: Dönüştür sekmesi CSV’yi Markdowna çevirdi; Araçlarım sayfası açılıyor.')
+  await page.getByRole('tab', { name: 'Ofis' }).click()
+  await page.waitForSelector('.office-desks')
+  assert.equal(await page.locator('.desk').count(), 5)
+  await page.locator('.desk').nth(4).click()
+  const officeName = await page.locator('.agent-detail h3').innerText()
+  assert.equal(officeName, 'ARAŞTIRMACI')
+
+  assert.deepEqual(failures, [], `Sayfa hatası: ${failures.join(' | ')}`)
+  console.log('PASS: Dönüştür, Araçlarım ve Ofis sekmeleri çalışıyor.')
 } finally {
   await browser.close()
 }

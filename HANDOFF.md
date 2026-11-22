@@ -13,7 +13,7 @@ Stack: **React 18.3 + Vite 5.3 + Tailwind yok (plain CSS + custom properties) + 
 ```powershell
 cd D:\zeni\AAS
 npm run dev       # http://localhost:5173
-npm test          # node:test, 18 test
+npm test          # node:test, 21 test
 npm run build     # vite build
 npm run lint      # ESLint (flat config)
 npm run coverage  # c8, src/lib için %80 eşiği (şu an %100)
@@ -31,6 +31,8 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/App.jsx` | Filtre (Tümü/Mobil/Web/Araç), arama, özet kutuları, tema, yükleme/boş/hata durumları |
 | `src/components/Converter.jsx` | **Dönüştür sekmesi** — anydoc WASM ile yerel dosya→Markdown. Sürükle-bırak, kopyala, `.md` indir |
 | `src/components/ToolsInfo.jsx` | **Araçlarım sekmesi** — ECC ve anydoc tanıtım sayfası (kurulum, sürüm, kullanım, bağlantılar) |
+| `src/components/AgentOffice.jsx` | **Ofis sekmesi** — animasyonlu ofis, 5 tıklanabilir ajan masası ve detay paneli |
+| `src/data/agents.js` | Ajanların adı, rengi, görevi ve çağırma talimatı |
 | `src/data/tools.js` | Araç tanıtım içeriği (text verisi; kolay düzenlenir) |
 | `src/lib/convertErrors.js` | Hata kodlarını Türkçe mesaja çevirir, 20 MB boyut kontrolü |
 | `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
@@ -39,6 +41,7 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `tests/*.test.js` | 15 test (filtre, proje verisi, dönüştürme hataları) |
 | `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım sekmelerini test eder (`npm run test:browser`) |
 | `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
+| `tests/agents.test.js` | 5 ajan kaydının doğrulanması |
 | `DESIGN.md`, `design-tokens.json` | Tasarım kararları ve token seti |
 | `public/` | `aas-ikon.jpg` (60x60), `cati-kurban-logo.png` (128x128), `bilgi-kasa-logo.png` (128x128) |
 | `resim/` | Kullanıcının orijinal logoları + indirilen yüksek çözünürlüklü kaynaklar |
@@ -60,6 +63,15 @@ Notlar:
 - Kullanıcı verdiği `github.com/akifgits/cati-kurban-web-site` adresi **404**'tü; doğrusu `akifgits/cati` idi. Canlı site `aas.liveblog365.com` JS çerez doğrulaması kullanır (botlara kapalı, tarayıcıda açılır).
 - Logolar: AAS ikonu kullanıcının `resim/aas-ikon.jpg` dosyası; ÇATI logosu canlı siteden indirilip 128px'e küçültüldü; Bilgi Kasası ikonu PWA'dan (`/pwa-512x512.png`) alındı.
 - Yeni kart eklemek için `src/data/projects.js` dizisine nesne ekle; `logo` için görseli `public/` altına koy.
+
+### Ajan sistemi (22 Kasım 2026)
+
+- **Global ajanlar** (tüm projelerde geçerli): `C:\Users\Tayfur\.config\opencode\agents\`
+  - `mudur.md` (mode: all), `guvenlik.md`, `tasarimci.md`, `reklam.md`, `arastirmaci.md` (subagent)
+  - Açılışta OpenCode sistem yeni ajanları tanıdı. Kullanım: "MÜDÜR ajanını kullan" vb.
+  - Bu dosyalar ECC kurulumunun dışında; ECC yeniden kurulsa da silinmez.
+- **AAS Ofis sekmesi**: CSS ile çizilmiş animasyonlu ofis (pencere, tahta, bitki, masalar, monitörler). 5 masadan birine tıklayınca rol, görevler ve çağırma talimatı gösterilir. Veri `src/data/agents.js` içinde.
+- Hareket azaltma (`prefers-reduced-motion`) destekli.
 
 ### Araçlarım sayfası (22 Kasım 2026)
 

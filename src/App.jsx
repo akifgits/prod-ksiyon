@@ -3,6 +3,7 @@ import { Moon, Search, Sun } from 'lucide-react'
 import ProjectCard from './components/ProjectCard.jsx'
 import Converter from './components/Converter.jsx'
 import ToolsInfo from './components/ToolsInfo.jsx'
+import AgentOffice from './components/AgentOffice.jsx'
 import { typeLabels } from './data/projects.js'
 import { loadProjects } from './lib/supabase.js'
 import { filterProjects } from './lib/filterProjects.js'
@@ -137,6 +138,15 @@ export default function App() {
           >
             Araçlarım
           </button>
+          <button
+            className={`view-tab${view === 'ofis' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'ofis'}
+            onClick={() => setView('ofis')}
+          >
+            Ofis
+          </button>
         </nav>
 
         <main id="icerik">
@@ -225,8 +235,10 @@ export default function App() {
             </>
           ) : view === 'donustur' ? (
             <Converter />
-          ) : (
+          ) : view === 'araclar' ? (
             <ToolsInfo />
+          ) : (
+            <AgentOffice />
           )}
         </main>
 

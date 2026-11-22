@@ -1,0 +1,28 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { agents } from '../src/data/agents.js'
+
+test('beş ajan kaydı var ve benzersiz', () => {
+  assert.equal(agents.length, 5)
+  const ids = agents.map((agent) => agent.id)
+  assert.equal(new Set(ids).size, 5)
+})
+
+test('her ajanın rolü, açıklaması ve çağırma talimatı var', () => {
+  for (const agent of agents) {
+    assert.ok(agent.name && agent.role, `${agent.id}: isim/rol eksik`)
+    assert.ok(agent.description.length > 20, `${agent.id}: açıklama çok kısa`)
+    assert.ok(agent.duties.length >= 3, `${agent.id}: en az 3 görev olmalı`)
+    assert.ok(agent.invoke.includes('ajan'), `${agent.id}: çağırma talimatı eksik`)
+    assert.match(agent.color, /^#[0-9a-f]{6}$/i, `${agent.id}: geçersiz renk`)
+  }
+})
+
+test('MÜDÜR ilk sırada, GÜVENLİK ve ARAŞTIRMACI mevcut', () => {
+  assert.equal(agents[0].name, 'MÜDÜR')
+  const names = agents.map((agent) => agent.name)
+  assert.ok(names.includes('GÜVENLİK'))
+  assert.ok(names.includes('TASARIMCI'))
+  assert.ok(names.includes('REKLAM'))
+  assert.ok(names.includes('ARAŞTIRMACI'))
+})
