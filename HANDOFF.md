@@ -84,6 +84,7 @@ Notlar:
   - `mudur.md` (mode: all), `guvenlik.md`, `tasarimci.md`, `reklam.md`, `arastirmaci.md` (subagent)
   - Açılışta OpenCode sistem yeni ajanları tanıdı. Kullanım: "MÜDÜR ajanını kullan" vb.
   - Bu dosyalar ECC kurulumunun dışında; ECC yeniden kurulsa da silinmez.
+  - **REKLAM ajanı 22 Kasım'da kullanıcının kendi `D:\zeni\Ajanlarim\sosyal-medya-ajani` klasöründen uyarlandı:** 5 beceri (hesap/ses analizi, aylık plan, paylaşım yazımı, ürün-mağaza metni, yorum-mesaj cevapları) + "asla" kuralları tek sistem prompt'una sığdırıldı. AAS'teki Ofis kartı (`src/data/agents.js`) ve yedek prompt (`server/agent-prompts.js`) de güncellendi.
 - **AAS Ofis sekmesi**: CSS ile çizilmiş animasyonlu ofis (pencere, tahta, bitki, masalar, monitörler). 5 masadan birine tıklayınca rol, görevler ve çağırma talimatı gösterilir. Veri `src/data/agents.js` içinde.
 - Hareket azaltma (`prefers-reduced-motion`) destekli.
 

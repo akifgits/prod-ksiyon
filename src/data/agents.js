@@ -55,11 +55,11 @@ export const agents = [
     color: '#a15c00',
     accent: 'amber',
     description:
-      'Yapılan işi hedef kitleye uygun biçimde anlatır. Platforma özel, dürüst ve kısa tanıtım metinleri üretir.',
+      'Kullanıcının Sosyal Medya ve İçerik Ajanı’nın global sürümü. Hesap ve ses analizi, 4 haftalık içerik planı, platforma özel gönderi/video metinleri, ürün-mağaza metni ve yorum cevapları yazar. Paylaşımı kullanıcı yapar.',
     duties: [
-      'Hedef kitle ve platformu netleştirir',
-      'Her platform için ayrı metin ve çağrı yazar',
-      'Doğrulanamayan iddia ve hassas veri kullanmaz',
+      'Hesabı ve marka sesini analiz eder, biyografi ve ses notu çıkarır',
+      '4 haftalık plan ve platforma özel gönderi/video metinleri yazar',
+      'Ürün-mağaza metni ile yorum ve mesaj cevabı taslakları hazırlar',
     ],
     invoke: '“REKLAM ajanıyla paylaşım metni yaz” deyin',
   },
