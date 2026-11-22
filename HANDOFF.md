@@ -1,0 +1,84 @@
+# AAS — Devir Notu (21 Kasım 2026 · 22 Kasım 2026'da doğrulandı)
+
+Bu dosya uzun bir ara sonrası **önce okunmalı**. Kaynak: kullanıcıyla yapılan inceleme + kurulum + uygulama oturumu.
+
+## 1. Proje nedir?
+
+`D:\zeni\AAS` — kullanıcının kendi kişisel kontrol paneli. Hazırladığı mobil uygulamaları, web sayfalarını ve araçları kartlar halinde listeler; her karttan canlı adresi açar.
+
+Stack: **React 18.3 + Vite 5.3 + Tailwind yok (plain CSS + custom properties) + Supabase (opsiyonel) + Lucide ikonlar**.
+
+## 2. Çalıştırma / doğrulama
+
+```powershell
+cd D:\zeni\AAS
+npm run dev       # http://localhost:5173
+npm test          # node:test, 10 test
+npm run build     # vite build
+```
+
+Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra tarayıcıda Ctrl+F5 gerekir.
+
+## 3. Dosya haritası
+
+| Dosya | İçerik |
+| --- | --- |
+| `src/data/projects.js` | **Kart verisi — asıl düzenlenecek yer.** Her proje: id, title, type, status, icon, logo, accent, description, tags, url, source, updated |
+| `src/components/ProjectCard.jsx` | Kart görünümü. `project.logo` varsa özel görsel, yoksa Lucide ikon. `project.source` varsa GitHub ikonlu link. Adresler kart üzerinde **açıkça yazılır** (`.card-url`) |
+| `src/App.jsx` | Filtre (Tümü/Mobil/Web/Araç), arama, özet kutuları, tema, yükleme/boş/hata durumları |
+| `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
+| `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
+| `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
+| `tests/filterProjects.test.js`, `tests/projects.test.js` | 10 test |
+| `DESIGN.md`, `design-tokens.json` | Tasarım kararları ve token seti |
+| `public/` | `aas-ikon.jpg` (60x60), `cati-kurban-logo.png` (128x128), `bilgi-kasa-logo.png` (128x128) |
+| `resim/` | Kullanıcının orijinal logoları + indirilen yüksek çözünürlüklü kaynaklar |
+
+## 4. Kartlar ve linkler (son durum)
+
+| Kart | Tür | Canlı adres | Kaynak |
+| --- | --- | --- | --- |
+| ÇATI Kurban — Ön Sayfa | web | `https://aas.liveblog365.com/` | `https://github.com/akifgits/cati` |
+| Kurban Web | web | `https://kurban-alpha.vercel.app/` | — |
+| Bilgi Kasası | mobil | `https://bilgi-kasa.ai.studio/` | — |
+| Kurban Takip (Mobil) | mobil | **bekliyor** | — |
+| QR Sorgulama | araç | **bekliyor** | — |
+| Paket | web | **bekliyor** | — |
+| Yayınlama Rehberi | web | **bekliyor** | — |
+| Finans Özeti | araç | **bekliyor** (planlandı) | — |
+
+Notlar:
+- Kullanıcı verdiği `github.com/akifgits/cati-kurban-web-site` adresi **404**'tü; doğrusu `akifgits/cati` idi. Canlı site `aas.liveblog365.com` JS çerez doğrulaması kullanır (botlara kapalı, tarayıcıda açılır).
+- Logolar: AAS ikonu kullanıcının `resim/aas-ikon.jpg` dosyası; ÇATI logosu canlı siteden indirilip 128px'e küçültüldü; Bilgi Kasası ikonu PWA'dan (`/pwa-512x512.png`) alındı.
+- Yeni kart eklemek için `src/data/projects.js` dizisine nesne ekle; `logo` için görseli `public/` altına koy.
+
+## 5. ECC kurulumu (önemli)
+
+- **Kuruldu:** `npx -y ecc-universal@2.2.3 install --target opencode --modules rules-core,agents-core,commands-core,platform-configs,workflow-quality,framework-language,database,security --no-hooks`
+- Kurulum yeri: `C:\Users\Tayfur\.config\opencode` (336 dosya, 0 çakışma), durum dosyası `ecc-install-state.json`.
+- **Hook'lar KAPALI** — bilinçli karar. Açmadan önce kullanıcıya danış.
+- **74 skill global** yüklü. OpenCode adaptörü capability-limited olduğu için 3 modül kurulmadı: `rules-core`, `agents-core`, `framework-language`.
+- Bu yüzden AAS içinde yerel skill'ler var:
+  - `.opencode/skills/` (6): `accessibility`, `api-design`, `design-system`, `frontend-design-direction`, `frontend-patterns`, `vite-pattern`
+  - `.claude/skills/` (11): bunlar + `tdd-workflow`, `verification-loop`, `database-migrations`, `postgres-patterns`, `security-review`
+- Kaynak repo incelemesi için geçici klasör: `C:\Users\Tayfur\AppData\Local\Temp\opencode\ECC-review\ECC-main` (silinebilir; skill'ler kopyalandı).
+
+## 6. Verilen kararlar
+
+1. ECC önce **skill-only** olarak kullanıldı, sonra hook'suz global kurulum yapıldı. Risk nedeniyle hook'lar açılmadı.
+2. Sırada gizli anahtar yok; Supabase anahtarları `.env` üzerinden (`VITE_SUPABASE_*`), `.env` repoda yok.
+3. Mor gradyan/cam efekti kullanılmadı; dört+1 renkli token paleti (teal, amber, indigo, rose, green).
+4. Testler bağımlılık gerektirmeyen `node:test` ile yazıldı.
+
+## 7. Bekleyen işler
+
+- 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
+- ESLint ve coverage ölçümü eklenmedi (bloklayıcı değil).
+- `D:\zeni\AAS` henüz git reposu değil — versiyon kontrolü önerilir.
+- İstenirse hook'lar minimal profilde açılabilir (önce onay al).
+
+## 8. Geri dönüş
+
+Yeni oturumda şunu söyleyin: **"D:\zeni\AAS\HANDOFF.md dosyasını oku, kaldığımız yerden devam et."**
+
+Kullanıcının tarzı: kısa Türkçe mesajlarla ilerler, somut çıktı ister, risk konusunda temkinli ama "kuralım" derse uygulanmasını bekler. Onay gerektiren işlerde (hook açma, üretim dağıtımı, dışa veri gönderme) tekrar sor.

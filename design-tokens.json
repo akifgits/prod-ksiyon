@@ -1,0 +1,41 @@
+{
+  "color": {
+    "bg": "#f6f5f1",
+    "surface": "#fffefa",
+    "surface-2": "#efeee8",
+    "ink": "#1c262c",
+    "muted": "#5f6d74",
+    "line": "#dedfd8",
+    "line-strong": "#c3c7be",
+    "accent": "#0f6e63",
+    "teal": "#0f766e",
+    "teal-soft": "#dcefe9",
+    "amber": "#a15c00",
+    "amber-soft": "#f7e8cf",
+    "indigo": "#3f4bb5",
+    "indigo-soft": "#e3e6f7",
+    "rose": "#a83c53",
+    "rose-soft": "#f6e2e7",
+    "green": "#166534",
+    "green-soft": "#dcfce7"
+  },
+  "dark": {
+    "bg": "#11161b",
+    "surface": "#182027",
+    "surface-2": "#1e2830",
+    "ink": "#e9eef0",
+    "muted": "#9eacb4",
+    "line": "#2a363f",
+    "line-strong": "#3b4a54",
+    "accent": "#6ad4c2"
+  },
+  "radius": {
+    "card": "14px",
+    "control": "9px"
+  },
+  "space": [6, 8, 12, 14, 18, 26, 40],
+  "font": {
+    "sans": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+  }
+}
