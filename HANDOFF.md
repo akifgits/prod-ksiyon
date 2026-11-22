@@ -123,6 +123,7 @@ Notlar:
 4. Testler bağımlılık gerektirmeyen `node:test` ile yazıldı.
 5. **22 Kasım 2026:** Git kuruldu (Git 2.56.1, winget), proje git altına alındı. ESLint + c8 eklendi. ECC hook'ları kullanıcı onayıyla açıldı.
 6. Site üzerinden model çağrısı için **şimdilik API anahtarı alınmayacak**; ajanlar OpenCode içinde kullanılacak. Site'deki görev alanı pasif tutuluyor.
+7. Kullanıcının iş yerinde **farklı bir bilgisayarda** OpenCode kullanması nedeniyle bu makinedeki global kurulum (ECC/ajanlar/hook'lar/env) iş ortamını etkilemez. Aynı makinede kullanılsaydı `OPENCODE_CONFIG_DIR` ile izolasyon gerekirdi.
 
 ## 7. Bekleyen işler
 
