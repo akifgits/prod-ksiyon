@@ -38,7 +38,7 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
 | `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
 | `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
-| `tests/*.test.js` | 15 test (filtre, proje verisi, dönüştürme hataları) |
+| `tests/*.test.js` | 21 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar) |
 | `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım sekmelerini test eder (`npm run test:browser`) |
 | `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
 | `tests/agents.test.js` | 5 ajan kaydının doğrulanması |
@@ -103,7 +103,7 @@ Notlar:
 
 ## 6. Verilen kararlar
 
-1. ECC önce **skill-only** olarak kullanıldı, sonra hook'suz global kurulum yapıldı. Risk nedeniyle hook'lar açılmadı.
+1. ECC önce **skill-only** olarak kullanıldı, hook'suz global kurulum yapıldı; 22 Kasım'da kullanıcı onayıyla hook'lar açıldı.
 2. Sırada gizli anahtar yok; Supabase anahtarları `.env` üzerinden (`VITE_SUPABASE_*`), `.env` repoda yok.
 3. Mor gradyan/cam efekti kullanılmadı; dört+1 renkli token paleti (teal, amber, indigo, rose, green).
 4. Testler bağımlılık gerektirmeyen `node:test` ile yazıldı.
@@ -112,7 +112,7 @@ Notlar:
 ## 7. Bekleyen işler
 
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
-- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu). Commit'ler yerel, remote eklenmedi.
+- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi). HEAD = `b28b17f`. Commit'ler yerel, remote eklenmedi.
 - `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
 - İki WASM hatası düzeltildi ve tarayıcı smoke testiyle doğrulandı: (1) Vite dev'de wasm URL'si HTML'e düşüyordu → `?url` import'u; (2) `init()` dönüşü (ham exports) modül sanılmıştı → modül namespace'i tutuluyor.
 

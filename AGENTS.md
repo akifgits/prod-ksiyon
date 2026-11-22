@@ -6,6 +6,6 @@ Kısa kurallar:
 
 - Kart verisi `src/data/projects.js` içindedir. Yeni proje/logo/link eklemeleri buradan yapılır; görseller `public/` altına konur.
 - Değişiklikten sonra `npm test` ve `npm run build` çalıştır.
-- ECC hook'ları şu an kapalı. Açmak için kullanıcıdan açık onay al.
+- ECC hook'ları açık (22 Kasım 2026'da kullanıcı onayıyla). Kapatmak için kullanıcıdan açık onay al. `ECC_SKIP_LLM_SUMMARY=1` ayarlı; oturum dökümü modele gönderilmiyor.
 - Sır veya API anahtarı kod içine yazma; `.env` / `.env.example` kullan.
 - Kullanıcı kısa Türkçe mesajlarla ilerler; özet ve somut sonuç ver.
