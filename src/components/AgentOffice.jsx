@@ -147,8 +147,9 @@ export default function AgentOffice() {
 
         {configured === false && (
           <p className="notice" role="status">
-            Ajan servisi henüz yapılandırılmadı. Sunucunun <code>.env</code> dosyasına{' '}
-            <code>AGENT_API_KEY</code> ekleyip sunucuyu yeniden başlatın.
+            Şimdilik ajanlar OpenCode içinde çalışıyor; site üzerinden model çağrısı kapalı.
+            İsterseniz sunucunun <code>.env</code> dosyasına <code>AGENT_API_KEY</code> ekleyerek
+            bu alanı etkinleştirebilirsiniz.
           </p>
         )}
 

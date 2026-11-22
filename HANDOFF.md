@@ -75,7 +75,7 @@ Notlar:
 - Anahtar **asla tarayıcıya gönderilmez**; `.env` içinde sunucu tarafında tutulur.
 - Kurulum: `.env.example` → `.env` kopyala, `AGENT_API_KEY` doldur. Varsayılan OpenAI-compatible: `AGENT_API_URL=https://api.openai.com/v1`, `AGENT_MODEL=gpt-4o-mini`. Anthropic için `AGENT_PROVIDER=anthropic`, `AGENT_API_URL=https://api.anthropic.com/v1`, model ayarla.
 - Anahtar yokken arayüz kurulum uyarısı gösterir; API 503 döner (doğrulandı).
-- **Kullanıcı onayı bekliyor:** hangi model/anahtar kullanılacak? Şu an ortamda hiçbir API anahtarı yok, bu yüzden gerçek çağrı yapılamadı — testler mock ile geçti.
+- **Karar (22 Kasım 2026): ŞİMDİLİK SEÇENEK 1.** API anahtarı alınmayacak; ajanlar yalnızca OpenCode içinde kullanılacak (zaten tüm projelerde çalışıyor). Site'deki "Görev ver" alanı pasif ve bilgilendirme amaçlı. Altyapı hazır; ileride anahtar veya Ollama tercih edilirse `.env` doldurup sunucuyu yeniden başlatmak yeterli. Gerçek dış çağrı yapılmadı — testler mock ile geçti.
 - Uyarı: görev metni dış model API'sine gider; gizli bilgi yazılmamalı. Model araç kullanamaz (dosya/shell yok), yalnızca metin üretir.
 
 ### Ajan sistemi (22 Kasım 2026)
@@ -107,7 +107,7 @@ Notlar:
 - **Kuruldu:** `npx -y ecc-universal@2.2.3 install --target opencode --modules rules-core,agents-core,commands-core,platform-configs,workflow-quality,framework-language,database,security,hooks-runtime --enable-hooks`
 - Kurulum yeri: `C:\Users\Tayfur\.config\opencode` (576 dosya, 0 çakışma), durum dosyası `ecc-install-state.json`.
 - **Hook'lar AÇIK** (22 Kasım 2026, kullanıcı "4" seçerek onayladı). `hookConsent: enabled`, `hooks-runtime` modülü seçili, `hooks/hooks.json` mevcut. Kapatmak için `--no-hooks` ile yeniden kurulum gerekir.
-- Gizlilik notu: oturum özeti hook'u bağlam düşükken/50 mesajda bir konuşma dökümünü `claude -p` ile modele gönderebilir. Kapatmak için kullanıcı ortam değişkeni `ECC_SKIP_LLM_SUMMARY=1`.
+- Gizlilik: oturum özeti hook'u bağlam düşükken/50 mesajda konuşma dökümünü `claude -p` ile modele gönderebilir. `ECC_SKIP_LLM_SUMMARY=1` kullanıcı ortam değişkeni olarak **tanımlı ve doğrulandı** → gönderim kapalı.
 - **80 skill global** yüklü. İlk kurulumda 74'tü; OpenCode adaptörü capability-limited olduğu için atlanan 6 web skill (`frontend-patterns`, `vite-patterns`, `api-design`, `frontend-design-direction`, `design-system`, `accessibility`) 22 Kasım'da AAS'ten global dizine kopyalandı. Sistem tarafından tanındı.
 - Not: ECC yeniden kurulursa bu 6 skill silinebilir (install-state onları bilmiyor); gerekiirse tekrar kopyala.
 - Bu yüzden AAS içinde yerel skill'ler var:
@@ -122,11 +122,12 @@ Notlar:
 3. Mor gradyan/cam efekti kullanılmadı; dört+1 renkli token paleti (teal, amber, indigo, rose, green).
 4. Testler bağımlılık gerektirmeyen `node:test` ile yazıldı.
 5. **22 Kasım 2026:** Git kuruldu (Git 2.56.1, winget), proje git altına alındı. ESLint + c8 eklendi. ECC hook'ları kullanıcı onayıyla açıldı.
+6. Site üzerinden model çağrısı için **şimdilik API anahtarı alınmayacak**; ajanlar OpenCode içinde kullanılacak. Site'deki görev alanı pasif tutuluyor.
 
 ## 7. Bekleyen işler
 
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
-- Site içi ajan çağrısı için `AGENT_API_KEY` kullanıcı tarafından girilmeli (şu an yok).
+- Site içi ajan çağrısı **şimdilik kapalı** (seçenek 1). `AGENT_API_KEY` girilmedi; istenirse sonradan açılır.
 - Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi). HEAD = `b28b17f`. Commit'ler yerel, remote eklenmedi.
 - `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
 - İki WASM hatası düzeltildi ve tarayıcı smoke testiyle doğrulandı: (1) Vite dev'de wasm URL'si HTML'e düşüyordu → `?url` import'u; (2) `init()` dönüşü (ham exports) modül sanılmıştı → modül namespace'i tutuluyor.
