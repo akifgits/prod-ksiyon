@@ -15,6 +15,8 @@ cd D:\zeni\AAS
 npm run dev       # http://localhost:5173
 npm test          # node:test, 10 test
 npm run build     # vite build
+npm run lint      # ESLint (flat config)
+npm run coverage  # c8, src/lib için %80 eşiği (şu an %100)
 ```
 
 Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra tarayıcıda Ctrl+F5 gerekir.
@@ -54,9 +56,10 @@ Notlar:
 
 ## 5. ECC kurulumu (önemli)
 
-- **Kuruldu:** `npx -y ecc-universal@2.2.3 install --target opencode --modules rules-core,agents-core,commands-core,platform-configs,workflow-quality,framework-language,database,security --no-hooks`
-- Kurulum yeri: `C:\Users\Tayfur\.config\opencode` (336 dosya, 0 çakışma), durum dosyası `ecc-install-state.json`.
-- **Hook'lar KAPALI** — bilinçli karar. Açmadan önce kullanıcıya danış.
+- **Kuruldu:** `npx -y ecc-universal@2.2.3 install --target opencode --modules rules-core,agents-core,commands-core,platform-configs,workflow-quality,framework-language,database,security,hooks-runtime --enable-hooks`
+- Kurulum yeri: `C:\Users\Tayfur\.config\opencode` (576 dosya, 0 çakışma), durum dosyası `ecc-install-state.json`.
+- **Hook'lar AÇIK** (22 Kasım 2026, kullanıcı "4" seçerek onayladı). `hookConsent: enabled`, `hooks-runtime` modülü seçili, `hooks/hooks.json` mevcut. Kapatmak için `--no-hooks` ile yeniden kurulum gerekir.
+- Gizlilik notu: oturum özeti hook'u bağlam düşükken/50 mesajda bir konuşma dökümünü `claude -p` ile modele gönderebilir. Kapatmak için kullanıcı ortam değişkeni `ECC_SKIP_LLM_SUMMARY=1`.
 - **74 skill global** yüklü. OpenCode adaptörü capability-limited olduğu için 3 modül kurulmadı: `rules-core`, `agents-core`, `framework-language`.
 - Bu yüzden AAS içinde yerel skill'ler var:
   - `.opencode/skills/` (6): `accessibility`, `api-design`, `design-system`, `frontend-design-direction`, `frontend-patterns`, `vite-pattern`
@@ -69,13 +72,13 @@ Notlar:
 2. Sırada gizli anahtar yok; Supabase anahtarları `.env` üzerinden (`VITE_SUPABASE_*`), `.env` repoda yok.
 3. Mor gradyan/cam efekti kullanılmadı; dört+1 renkli token paleti (teal, amber, indigo, rose, green).
 4. Testler bağımlılık gerektirmeyen `node:test` ile yazıldı.
+5. **22 Kasım 2026:** Git kuruldu (Git 2.56.1, winget), proje git altına alındı. ESLint + c8 eklendi. ECC hook'ları kullanıcı onayıyla açıldı.
 
 ## 7. Bekleyen işler
 
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
-- ESLint ve coverage ölçümü eklenmedi (bloklayıcı değil).
-- `D:\zeni\AAS` henüz git reposu değil — versiyon kontrolü önerilir.
-- İstenirse hook'lar minimal profilde açılabilir (önce onay al).
+- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore). Commit'ler yerel, remote eklenmedi.
+- `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor.
 
 ## 8. Geri dönüş
 
