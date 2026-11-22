@@ -65,6 +65,7 @@ Notlar:
 - İlk açılışta 6,7 MB WASM indirilir; dynamic import ile ayrı chunk olarak gelir, ana paket küçük kalır.
 - Desteklenenler: doc, docx, odt, rtf, epub, pdf, ppt, pptx, xls, xlsx, ods, csv. 20 MB sınırı.
 - Çıktı: ham Markdown (`<pre>`), kopyala ve `.md` indir butonları.
+- **anydoc CLI global kuruldu:** `npm install -g @firecrawl/anydoc` → `anydoc --version` = 0.2.5. Her klasörde `anydoc dosya.docx -o cikti.md` çalışır (kurban2 klasöründen CSV ile doğrulandı).
 
 ## 5. ECC kurulumu (önemli)
 
@@ -72,7 +73,8 @@ Notlar:
 - Kurulum yeri: `C:\Users\Tayfur\.config\opencode` (576 dosya, 0 çakışma), durum dosyası `ecc-install-state.json`.
 - **Hook'lar AÇIK** (22 Kasım 2026, kullanıcı "4" seçerek onayladı). `hookConsent: enabled`, `hooks-runtime` modülü seçili, `hooks/hooks.json` mevcut. Kapatmak için `--no-hooks` ile yeniden kurulum gerekir.
 - Gizlilik notu: oturum özeti hook'u bağlam düşükken/50 mesajda bir konuşma dökümünü `claude -p` ile modele gönderebilir. Kapatmak için kullanıcı ortam değişkeni `ECC_SKIP_LLM_SUMMARY=1`.
-- **74 skill global** yüklü. OpenCode adaptörü capability-limited olduğu için 3 modül kurulmadı: `rules-core`, `agents-core`, `framework-language`.
+- **80 skill global** yüklü. İlk kurulumda 74'tü; OpenCode adaptörü capability-limited olduğu için atlanan 6 web skill (`frontend-patterns`, `vite-patterns`, `api-design`, `frontend-design-direction`, `design-system`, `accessibility`) 22 Kasım'da AAS'ten global dizine kopyalandı. Sistem tarafından tanındı.
+- Not: ECC yeniden kurulursa bu 6 skill silinebilir (install-state onları bilmiyor); gerekiirse tekrar kopyala.
 - Bu yüzden AAS içinde yerel skill'ler var:
   - `.opencode/skills/` (6): `accessibility`, `api-design`, `design-system`, `frontend-design-direction`, `frontend-patterns`, `vite-pattern`
   - `.claude/skills/` (11): bunlar + `tdd-workflow`, `verification-loop`, `database-migrations`, `postgres-patterns`, `security-review`
