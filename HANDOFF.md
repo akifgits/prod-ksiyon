@@ -28,10 +28,12 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/data/projects.js` | **Kart verisi — asıl düzenlenecek yer.** Her proje: id, title, type, status, icon, logo, accent, description, tags, url, source, updated |
 | `src/components/ProjectCard.jsx` | Kart görünümü. `project.logo` varsa özel görsel, yoksa Lucide ikon. `project.source` varsa GitHub ikonlu link. Adresler kart üzerinde **açıkça yazılır** (`.card-url`) |
 | `src/App.jsx` | Filtre (Tümü/Mobil/Web/Araç), arama, özet kutuları, tema, yükleme/boş/hata durumları |
+| `src/components/Converter.jsx` | **Dönüştür sekmesi** — anydoc WASM ile yerel dosya→Markdown. Sürükle-bırak, kopyala, `.md` indir |
+| `src/lib/convertErrors.js` | Hata kodlarını Türkçe mesaja çevirir, 20 MB boyut kontrolü |
 | `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
 | `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
 | `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
-| `tests/filterProjects.test.js`, `tests/projects.test.js` | 10 test |
+| `tests/*.test.js` | 15 test (filtre, proje verisi, dönüştürme hataları) |
 | `DESIGN.md`, `design-tokens.json` | Tasarım kararları ve token seti |
 | `public/` | `aas-ikon.jpg` (60x60), `cati-kurban-logo.png` (128x128), `bilgi-kasa-logo.png` (128x128) |
 | `resim/` | Kullanıcının orijinal logoları + indirilen yüksek çözünürlüklü kaynaklar |
@@ -53,6 +55,14 @@ Notlar:
 - Kullanıcı verdiği `github.com/akifgits/cati-kurban-web-site` adresi **404**'tü; doğrusu `akifgits/cati` idi. Canlı site `aas.liveblog365.com` JS çerez doğrulaması kullanır (botlara kapalı, tarayıcıda açılır).
 - Logolar: AAS ikonu kullanıcının `resim/aas-ikon.jpg` dosyası; ÇATI logosu canlı siteden indirilip 128px'e küçültüldü; Bilgi Kasası ikonu PWA'dan (`/pwa-512x512.png`) alındı.
 - Yeni kart eklemek için `src/data/projects.js` dizisine nesne ekle; `logo` için görseli `public/` altına koy.
+
+### Doküman dönüştürücü (22 Kasım 2026)
+
+- Üstte **Projeler / Dönüştür** sekmeleri var. Dönüştür sekmesi `@firecrawl/anydoc-wasm` kullanır.
+- Kaynak: `firecrawl/anydoc` (MIT, Rust). WASM sürümü dosyaları **yalnızca tarayıcıda** işler; hiçbir veri gönderilmez. Hosted OCR yok — taranmış PDF için anlamlı hata gösterilir.
+- İlk açılışta 6,7 MB WASM indirilir; dynamic import ile ayrı chunk olarak gelir, ana paket küçük kalır.
+- Desteklenenler: doc, docx, odt, rtf, epub, pdf, ppt, pptx, xls, xlsx, ods, csv. 20 MB sınırı.
+- Çıktı: ham Markdown (`<pre>`), kopyala ve `.md` indir butonları.
 
 ## 5. ECC kurulumu (önemli)
 
@@ -77,8 +87,9 @@ Notlar:
 ## 7. Bekleyen işler
 
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
-- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore). Commit'ler yerel, remote eklenmedi.
-- `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor.
+- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu). Commit'ler yerel, remote eklenmedi.
+- `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
+- Dönüştürücü WASM'ı tarayıcıda elle test edilmedi; otomatik testler yalnızca hata mesajlarını kapsıyor.
 
 ## 8. Geri dönüş
 

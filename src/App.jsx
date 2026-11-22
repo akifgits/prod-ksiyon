@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Moon, Search, Sun } from 'lucide-react'
 import ProjectCard from './components/ProjectCard.jsx'
+import Converter from './components/Converter.jsx'
 import { typeLabels } from './data/projects.js'
 import { loadProjects } from './lib/supabase.js'
 import { filterProjects } from './lib/filterProjects.js'
@@ -29,6 +30,7 @@ export default function App() {
   const [filter, setFilter] = useState('tumu')
   const [query, setQuery] = useState('')
   const [theme, setTheme] = useState(getInitialTheme)
+  const [view, setView] = useState('projeler')
 
   useEffect(() => {
     let active = true
@@ -106,86 +108,113 @@ export default function App() {
           </p>
         </section>
 
-        <section className="stats" aria-label="Özet">
-          {stats.map((stat) => (
-            <div className="stat" key={stat.label}>
-              <span className="stat-value">{stat.value}</span>
-              <span className="stat-label">{stat.label}</span>
-            </div>
-          ))}
-        </section>
-
-        {warning && (
-          <p className="notice" role="status">
-            {warning}
-          </p>
-        )}
+        <nav className="view-tabs" role="tablist" aria-label="Bölümler">
+          <button
+            className={`view-tab${view === 'projeler' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'projeler'}
+            onClick={() => setView('projeler')}
+          >
+            Projeler
+          </button>
+          <button
+            className={`view-tab${view === 'donustur' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'donustur'}
+            onClick={() => setView('donustur')}
+          >
+            Dönüştür
+          </button>
+        </nav>
 
         <main id="icerik">
-          <div className="controls">
-            <div className="chips" role="group" aria-label="Tür filtresi">
-              {filters.map((item) => (
-                <button
-                  key={item.id}
-                  className={`chip${filter === item.id ? ' is-active' : ''}`}
-                  type="button"
-                  aria-pressed={filter === item.id}
-                  onClick={() => setFilter(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            <label className="search">
-              <Search size={16} aria-hidden="true" />
-              <span className="sr-only">Projelerde ara</span>
-              <input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Ara..."
-              />
-            </label>
-          </div>
-
-          {loading ? (
-            <div className="grid" aria-busy="true" aria-label="Yükleniyor">
-              {[0, 1, 2].map((key) => (
-                <div className="skeleton" key={key} aria-hidden="true">
-                  <span className="sk-line sk-line--short" />
-                  <span className="sk-line" />
-                  <span className="sk-line sk-line--mid" />
-                </div>
-              ))}
-            </div>
-          ) : visible.length === 0 ? (
-            <div className="empty">
-              <p className="empty-title">Burada henüz bir proje yok.</p>
-              <p className="empty-text">Filtreyi veya arama kelimesini değiştirmeyi dene.</p>
-              <button
-                className="btn btn--primary"
-                type="button"
-                onClick={() => {
-                  setFilter('tumu')
-                  setQuery('')
-                }}
-              >
-                Filtreleri temizle
-              </button>
-            </div>
-          ) : (
+          {view === 'projeler' ? (
             <>
-              <p className="result-count" role="status">
-                {visible.length} proje gösteriliyor
-                {filter !== 'tumu' ? ` · ${typeLabels[filter]}` : ''}
-              </p>
-              <div className="grid">
-                {visible.map((project, index) => (
-                  <ProjectCard key={project.id} project={project} index={index} />
+              <section className="stats" aria-label="Özet">
+                {stats.map((stat) => (
+                  <div className="stat" key={stat.label}>
+                    <span className="stat-value">{stat.value}</span>
+                    <span className="stat-label">{stat.label}</span>
+                  </div>
                 ))}
+              </section>
+
+              {warning && (
+                <p className="notice" role="status">
+                  {warning}
+                </p>
+              )}
+
+              <div className="controls">
+                <div className="chips" role="group" aria-label="Tür filtresi">
+                  {filters.map((item) => (
+                    <button
+                      key={item.id}
+                      className={`chip${filter === item.id ? ' is-active' : ''}`}
+                      type="button"
+                      aria-pressed={filter === item.id}
+                      onClick={() => setFilter(item.id)}
+                    >
+                      {item.label}
+                    </button>
+                  ))}
+                </div>
+
+                <label className="search">
+                  <Search size={16} aria-hidden="true" />
+                  <span className="sr-only">Projelerde ara</span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Ara..."
+                  />
+                </label>
               </div>
+
+              {loading ? (
+                <div className="grid" aria-busy="true" aria-label="Yükleniyor">
+                  {[0, 1, 2].map((key) => (
+                    <div className="skeleton" key={key} aria-hidden="true">
+                      <span className="sk-line sk-line--short" />
+                      <span className="sk-line" />
+                      <span className="sk-line sk-line--mid" />
+                    </div>
+                  ))}
+                </div>
+              ) : visible.length === 0 ? (
+                <div className="empty">
+                  <p className="empty-title">Burada henüz bir proje yok.</p>
+                  <p className="empty-text">Filtreyi veya arama kelimesini değiştirmeyi dene.</p>
+                  <button
+                    className="btn btn--primary"
+                    type="button"
+                    onClick={() => {
+                      setFilter('tumu')
+                      setQuery('')
+                    }}
+                  >
+                    Filtreleri temizle
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <p className="result-count" role="status">
+                    {visible.length} proje gösteriliyor
+                    {filter !== 'tumu' ? ` · ${typeLabels[filter]}` : ''}
+                  </p>
+                  <div className="grid">
+                    {visible.map((project, index) => (
+                      <ProjectCard key={project.id} project={project} index={index} />
+                    ))}
+                  </div>
+                </>
+              )}
             </>
+          ) : (
+            <Converter />
           )}
         </main>
 
