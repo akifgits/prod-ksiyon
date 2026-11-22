@@ -126,14 +126,31 @@ export default function AgentOffice() {
           </div>
         </div>
         <p className="agent-desc">{selected.description}</p>
-        <ul className="agent-duties">
-          {selected.duties.map((duty) => (
-            <li key={duty}>{duty}</li>
-          ))}
-        </ul>
-        <p className="agent-invoke">
-          <span>Çağırma:</span> <code>{selected.invoke}</code>
-        </p>
+        <div className="agent-section">
+          <h4>Yapabildikleri</h4>
+          <ul className="agent-abilities">
+            {selected.abilities.map((ability) => (
+              <li key={ability}>{ability}</li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="agent-section">
+          <h4>Nasıl kullanılır?</h4>
+          <ul className="agent-examples">
+            {selected.examples.map((example) => (
+              <li key={example}>
+                <code>{example}</code>
+              </li>
+            ))}
+          </ul>
+          <p className="agent-invoke">
+            <span>Çağırma:</span> <code>{selected.invoke}</code>
+          </p>
+          <p className="agent-file">
+            Tanım dosyası: <code>{selected.file}</code>
+          </p>
+        </div>
       </div>
 
       <form className="agent-task" onSubmit={submitTask}>

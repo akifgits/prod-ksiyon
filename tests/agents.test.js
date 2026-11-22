@@ -13,8 +13,19 @@ test('her ajanın rolü, açıklaması ve çağırma talimatı var', () => {
     assert.ok(agent.name && agent.role, `${agent.id}: isim/rol eksik`)
     assert.ok(agent.description.length > 20, `${agent.id}: açıklama çok kısa`)
     assert.ok(agent.duties.length >= 3, `${agent.id}: en az 3 görev olmalı`)
+    assert.ok(agent.abilities.length >= 4, `${agent.id}: en az 4 yetenek olmalı`)
+    assert.ok(agent.examples.length >= 2, `${agent.id}: en az 2 kullanım örneği olmalı`)
+    assert.ok(agent.file.includes(`/${agent.id}.md`), `${agent.id}: tanım dosyası yolu hatalı`)
     assert.ok(agent.invoke.includes('ajan'), `${agent.id}: çağırma talimatı eksik`)
     assert.match(agent.color, /^#[0-9a-f]{6}$/i, `${agent.id}: geçersiz renk`)
+  }
+})
+
+test('REKLAM ajanı sosyal medya ajanının 5 becerisini içeriyor', () => {
+  const reklam = agents.find((agent) => agent.id === 'reklam')
+  const text = reklam.abilities.join(' ')
+  for (const keyword of ['ses analizi', 'içerik planı', 'video senaryosu', 'mağaza', 'mesaj cevapları']) {
+    assert.match(text, new RegExp(keyword, 'i'), `REKLAM: ${keyword} eksik`)
   }
 })
 

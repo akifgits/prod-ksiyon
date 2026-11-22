@@ -56,6 +56,9 @@ try {
   await page.locator('.desk').nth(4).click()
   const officeName = await page.locator('.agent-detail h3').innerText()
   assert.equal(officeName, 'ARAŞTIRMACI')
+  assert.equal(await page.locator('.agent-section h4').count(), 2)
+  assert.equal(await page.locator('.agent-abilities li').count(), 5)
+  assert.equal(await page.locator('.agent-examples li').count(), 2)
 
   await page.locator('#agent-gorev').fill('Test görevi')
   await page.getByRole('button', { name: 'Gönder' }).click()

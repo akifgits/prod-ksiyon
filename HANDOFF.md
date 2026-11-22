@@ -13,7 +13,7 @@ Stack: **React 18.3 + Vite 5.3 + Tailwind yok (plain CSS + custom properties) + 
 ```powershell
 cd D:\zeni\AAS
 npm run dev       # http://localhost:5173
-npm test          # node:test, 27 test
+npm test          # node:test, 28 test
 npm run build     # vite build
 npm run lint      # ESLint (flat config)
 npm run coverage  # c8, src/lib için %80 eşiği (şu an %100)
@@ -39,7 +39,7 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
 | `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
 | `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
-| `tests/*.test.js` | 27 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar, API/prompt) |
+| `tests/*.test.js` | 28 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar, API/prompt) |
 | `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım + Ofis ve ajan çağrısını test eder (`npm run test:browser`) |
 | `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
 | `tests/agents.test.js` | 5 ajan kaydının doğrulanması |
@@ -85,7 +85,7 @@ Notlar:
   - Açılışta OpenCode sistem yeni ajanları tanıdı. Kullanım: "MÜDÜR ajanını kullan" vb.
   - Bu dosyalar ECC kurulumunun dışında; ECC yeniden kurulsa da silinmez.
   - **REKLAM ajanı 22 Kasım'da kullanıcının kendi `D:\zeni\Ajanlarim\sosyal-medya-ajani` klasöründen uyarlandı:** 5 beceri (hesap/ses analizi, aylık plan, paylaşım yazımı, ürün-mağaza metni, yorum-mesaj cevapları) + "asla" kuralları tek sistem prompt'una sığdırıldı. AAS'teki Ofis kartı (`src/data/agents.js`) ve yedek prompt (`server/agent-prompts.js`) de güncellendi.
-- **AAS Ofis sekmesi**: CSS ile çizilmiş animasyonlu ofis (pencere, tahta, bitki, masalar, monitörler). 5 masadan birine tıklayınca rol, görevler ve çağırma talimatı gösterilir. Veri `src/data/agents.js` içinde.
+- **AAS Ofis sekmesi**: CSS ile çizilmiş animasyonlu ofis (pencere, tahta, bitki, masalar, monitörler). 5 masadan birine tıklayınca rol, açıklama, **Yapabildikleri** (5 maddeli yetenek listesi), **Nasıl kullanılır?** (hazır örnek cümleler), çağırma talimatı ve tanım dosyası yolu gösterilir. Veri `src/data/agents.js` içinde.
 - Hareket azaltma (`prefers-reduced-motion`) destekli.
 
 ### Araçlarım sayfası (22 Kasım 2026)

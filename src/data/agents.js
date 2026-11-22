@@ -6,12 +6,24 @@ export const agents = [
     initial: 'M',
     color: '#0f766e',
     accent: 'teal',
+    file: '~/.config/opencode/agents/mudur.md',
     description:
       'Her şeyi yönetir. İsteği analiz eder, görevi adımlara böler, diğer ajanları koordine eder ve sonunda tek bir durum raporu verir.',
     duties: [
       'Hedef, kapsam ve başarı kriterlerini netleştirir',
       'Görevleri ajanlara dağıtır, ilerlemeyi takip eder',
       'Riskli adımlarda kullanıcı onayı ister',
+    ],
+    abilities: [
+      'İsteği analiz edip hedefi, kapsamı ve başarı kriterlerini yazar',
+      'İşi adımlara böler, her adım için sorumlu ajanı ve çıktıyı belirtir',
+      'GÜVENLİK, TASARIMCI, REKLAM ve ARAŞTIRMACI’yı alt ajan olarak görevlendirir',
+      'Gelen sonuçları tek karar raporunda birleştirir',
+      'Dağıtım, veri gönderimi ve izin değişikliğinde onay ister',
+    ],
+    examples: [
+      'MÜDÜR ajanını kullan, AAS’teki 5 boş kart linkini planla',
+      'MÜDÜR ajanıyla yeni özellik için adım adım plan çıkar',
     ],
     invoke: 'OpenCode’da “MÜDÜR ajanını kullan” deyin',
   },
@@ -22,12 +34,24 @@ export const agents = [
     initial: 'G',
     color: '#a83c53',
     accent: 'rose',
+    file: '~/.config/opencode/agents/guvenlik.md',
     description:
       'Kod, bağımlılık, yapılandırma ve veri akışını denetler. Sızıntı ve enjeksiyon risklerini bulup düzeltme önerir.',
     duties: [
       'Gizli anahtar ve token sızıntılarını arar',
       'Bağımlılık, hook ve MCP yapılandırmasını inceler',
       'Bulguları kritikten düşüğe sıralayıp raporlar',
+    ],
+    abilities: [
+      'Kodda gizli anahtar, token ve şifre sızıntısı tarar',
+      'Kullanıcı girdisi, SQL/komut/prompt enjeksiyonu kontrol eder',
+      'Bağımlılık sürümlerini ve kurulum script’lerini inceler',
+      'Hook, MCP sunucusu ve dosya izinlerini denetler',
+      'Bulguları Kritik → Yüksek → Orta → Düşük sıralayıp düzeltme önerir',
+    ],
+    examples: [
+      'GÜVENLİK ajanıyla AAS projesini denetle',
+      'GÜVENLİK ajanıyla bu değişiklikleri incele',
     ],
     invoke: '“GÜVENLİK ajanıyla denetle” deyin',
   },
@@ -38,12 +62,24 @@ export const agents = [
     initial: 'T',
     color: '#3f4bb5',
     accent: 'indigo',
+    file: '~/.config/opencode/agents/tasarimci.md',
     description:
       'Görsel dili, tasarım sistemini ve etkileşimi yönetir. Arayüzün tutarlı, sade ve erişilebilir olmasını sağlar.',
     duties: [
       'Renk, tipografi ve boşluk token’larını uygular',
       'Mobil ve masaüstü yerleşimi kontrol eder',
       'WCAG 2.2 AA ve hareket azaltma desteğini denetler',
+    ],
+    abilities: [
+      'Renk, tipografi ve boşluk için mevcut token’ları uygular',
+      'Görsel hiyerarşiyi ve taranabilirliği gözden geçirir',
+      'Mobil ve masaüstü yerleşimini ayrı ayrı kontrol eder',
+      'WCAG 2.2 AA: kontrast, klavye, odak, aria ve hedef boyutu denetler',
+      'Mor gradyan, cam efekti ve gereksiz animasyon gibi jenerik kalıpları ayıklar',
+    ],
+    examples: [
+      'TASARIMCI ajanıyla Ofis sekmesini gözden geçir',
+      'TASARIMCI ajanıyla yeni kartın tasarımını yap',
     ],
     invoke: '“TASARIMCI ajanıyla gözden geçir” deyin',
   },
@@ -54,12 +90,25 @@ export const agents = [
     initial: 'R',
     color: '#a15c00',
     accent: 'amber',
+    file: '~/.config/opencode/agents/reklam.md',
     description:
-      'Kullanıcının Sosyal Medya ve İçerik Ajanı’nın global sürümü. Hesap ve ses analizi, 4 haftalık içerik planı, platforma özel gönderi/video metinleri, ürün-mağaza metni ve yorum cevapları yazar. Paylaşımı kullanıcı yapar.',
+      'Sizin Sosyal Medya ve İçerik Ajanı’nızın global sürümü. Hesap/ses analizi, içerik planı, gönderi ve ürün metinleri yazar. Paylaşımı siz yaparsınız.',
     duties: [
-      'Hesabı ve marka sesini analiz eder, biyografi ve ses notu çıkarır',
+      'Hesap ve marka sesini analiz eder, biyografi ve ses notu çıkarır',
       '4 haftalık plan ve platforma özel gönderi/video metinleri yazar',
       'Ürün-mağaza metni ile yorum ve mesaj cevabı taslakları hazırlar',
+    ],
+    abilities: [
+      'Hesap ve ses analizi: 5-10 paylaşım tablosu, işleyen/işlemeyen, biyografi ve marka sesi notu',
+      '4 haftalık içerik planı: platform seçimi, içerik sütunları, haftalık rutin',
+      'Paylaşım yazımı: gönderi, 6-8 kare kaydırmalı metin, 30-45 saniye video senaryosu',
+      'Ürün ve mağaza metni: başlık, açıklama, etiket, SEO ve görsel alt metni',
+      'Yorum ve mesaj cevapları: sınıflandırma, taslaklar, hazır cevap listesi',
+    ],
+    examples: [
+      'REKLAM ajanıyla bu haftanın 3 paylaşımını yaz',
+      'REKLAM ajanıyla 4 haftalık içerik planı çıkar',
+      'REKLAM ajanıyla ürün metni hazırla',
     ],
     invoke: '“REKLAM ajanıyla paylaşım metni yaz” deyin',
   },
@@ -70,12 +119,24 @@ export const agents = [
     initial: 'A',
     color: '#166534',
     accent: 'green',
+    file: '~/.config/opencode/agents/arastirmaci.md',
     description:
       'Kaynakları tarar, iddiaları doğrular, bulguları özet → bulgular → riskler → öneri biçiminde raporlar.',
     duties: [
       'Kaynakları çeşitlendirir, tarih ve birim belirtir',
       'Emin olmadığı yerde “doğrulanamadı” der',
       'Karar verilebilecek kısa rapor üretir',
+    ],
+    abilities: [
+      'Kaynakları çeşitlendirir, her iddianın kaynağını belirtir',
+      'Sayısal verileri tarih ve birimleriyle karşılaştırır',
+      'Doğrulanmayan iddiaları “bilinmiyor / doğrulanamadı” diye işaretler',
+      'Özet → Bulgular → Riskler → Öneri biçiminde rapor üretir',
+      'Dosya değiştirmez; yalnız analiz ve rapor verir',
+    ],
+    examples: [
+      'ARAŞTIRMACI ajanıyla ECC ve anydoc’u karşılaştır',
+      'ARAŞTIRMACI ajanıyla 5 boş kart için aday linkleri ara',
     ],
     invoke: '“ARAŞTIRMACI ajanıyla analiz et” deyin',
   },
