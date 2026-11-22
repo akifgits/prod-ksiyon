@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Moon, Search, Sun } from 'lucide-react'
 import ProjectCard from './components/ProjectCard.jsx'
 import Converter from './components/Converter.jsx'
+import ToolsInfo from './components/ToolsInfo.jsx'
 import { typeLabels } from './data/projects.js'
 import { loadProjects } from './lib/supabase.js'
 import { filterProjects } from './lib/filterProjects.js'
@@ -127,6 +128,15 @@ export default function App() {
           >
             Dönüştür
           </button>
+          <button
+            className={`view-tab${view === 'araclar' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'araclar'}
+            onClick={() => setView('araclar')}
+          >
+            Araçlarım
+          </button>
         </nav>
 
         <main id="icerik">
@@ -213,8 +223,10 @@ export default function App() {
                 </>
               )}
             </>
-          ) : (
+          ) : view === 'donustur' ? (
             <Converter />
+          ) : (
+            <ToolsInfo />
           )}
         </main>
 

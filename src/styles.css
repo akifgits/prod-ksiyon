@@ -638,6 +638,108 @@ body {
   color: var(--muted);
 }
 
+/* Araçlarım sayfası */
+.tools-page {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.tool-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tool-card[data-accent='teal'] {
+  --tone: var(--teal);
+  --tone-soft: var(--teal-soft);
+}
+.tool-card[data-accent='green'] {
+  --tone: var(--green);
+  --tone-soft: var(--green-soft);
+}
+
+.tool-card .card-icon {
+  background: var(--tone-soft);
+  color: var(--tone);
+}
+
+.tool-card .card-type {
+  color: var(--tone);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.tool-version {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tool-status {
+  margin: -6px 0 0;
+  font-size: 12px;
+  color: var(--tone);
+  font-weight: 600;
+}
+
+.tool-facts {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.tool-facts li + li {
+  margin-top: 6px;
+}
+
+.tool-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tool-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 9px;
+}
+
+.tool-links a:hover {
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 640px) {
+  .tools-page {
+    padding: 18px;
+  }
+}
+
 /* Görünüm sekmeleri */
 .view-tabs {
   display: inline-flex;

@@ -13,7 +13,7 @@ Stack: **React 18.3 + Vite 5.3 + Tailwind yok (plain CSS + custom properties) + 
 ```powershell
 cd D:\zeni\AAS
 npm run dev       # http://localhost:5173
-npm test          # node:test, 10 test
+npm test          # node:test, 18 test
 npm run build     # vite build
 npm run lint      # ESLint (flat config)
 npm run coverage  # c8, src/lib için %80 eşiği (şu an %100)
@@ -30,12 +30,15 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/components/ProjectCard.jsx` | Kart görünümü. `project.logo` varsa özel görsel, yoksa Lucide ikon. `project.source` varsa GitHub ikonlu link. Adresler kart üzerinde **açıkça yazılır** (`.card-url`) |
 | `src/App.jsx` | Filtre (Tümü/Mobil/Web/Araç), arama, özet kutuları, tema, yükleme/boş/hata durumları |
 | `src/components/Converter.jsx` | **Dönüştür sekmesi** — anydoc WASM ile yerel dosya→Markdown. Sürükle-bırak, kopyala, `.md` indir |
+| `src/components/ToolsInfo.jsx` | **Araçlarım sekmesi** — ECC ve anydoc tanıtım sayfası (kurulum, sürüm, kullanım, bağlantılar) |
+| `src/data/tools.js` | Araç tanıtım içeriği (text verisi; kolay düzenlenir) |
 | `src/lib/convertErrors.js` | Hata kodlarını Türkçe mesaja çevirir, 20 MB boyut kontrolü |
 | `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
 | `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
 | `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
 | `tests/*.test.js` | 15 test (filtre, proje verisi, dönüştürme hataları) |
-| `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür sekmesini test eder (`npm run test:browser`) |
+| `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım sekmelerini test eder (`npm run test:browser`) |
+| `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
 | `DESIGN.md`, `design-tokens.json` | Tasarım kararları ve token seti |
 | `public/` | `aas-ikon.jpg` (60x60), `cati-kurban-logo.png` (128x128), `bilgi-kasa-logo.png` (128x128) |
 | `resim/` | Kullanıcının orijinal logoları + indirilen yüksek çözünürlüklü kaynaklar |
@@ -57,6 +60,12 @@ Notlar:
 - Kullanıcı verdiği `github.com/akifgits/cati-kurban-web-site` adresi **404**'tü; doğrusu `akifgits/cati` idi. Canlı site `aas.liveblog365.com` JS çerez doğrulaması kullanır (botlara kapalı, tarayıcıda açılır).
 - Logolar: AAS ikonu kullanıcının `resim/aas-ikon.jpg` dosyası; ÇATI logosu canlı siteden indirilip 128px'e küçültüldü; Bilgi Kasası ikonu PWA'dan (`/pwa-512x512.png`) alındı.
 - Yeni kart eklemek için `src/data/projects.js` dizisine nesne ekle; `logo` için görseli `public/` altına koy.
+
+### Araçlarım sayfası (22 Kasım 2026)
+
+- Üstte üç sekme var: **Projeler / Dönüştür / Araçlarım**.
+- Araçlarım sayfası ECC ve anydoc kartlarını gösterir: ne olduğu, sürüm, global kurulum yeri, kullanım örnekleri, gizlilik notu ve resmi bağlantılar.
+- İçerik `src/data/tools.js` içinde; güncelleme oradan yapılır.
 
 ### Doküman dönüştürücü (22 Kasım 2026)
 

@@ -7,9 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test tests/filterProjects.test.js tests/projects.test.js tests/convertErrors.test.js",
+    "test": "node --test tests/filterProjects.test.js tests/projects.test.js tests/convertErrors.test.js tests/tools.test.js",
     "lint": "eslint .",
-    "coverage": "c8 --reporter=text --include=src/lib/**/*.js --check-coverage --lines 80 --functions 80 --branches 80 --statements 80 node --test tests/filterProjects.test.js tests/projects.test.js tests/convertErrors.test.js",
+    "coverage": "c8 --reporter=text --include=src/lib/**/*.js --check-coverage --lines 80 --functions 80 --branches 80 --statements 80 node --test tests/filterProjects.test.js tests/projects.test.js tests/convertErrors.test.js tests/tools.test.js",
     "test:browser": "node tests/browser-smoke.mjs"
   },
   "dependencies": {

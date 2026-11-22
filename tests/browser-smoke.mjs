@@ -31,9 +31,16 @@ try {
 
   const notices = await page.locator('.notice').allInnerTexts()
   assert.deepEqual(notices, [], `Beklenmeyen hata: ${notices.join(' | ')}`)
+
+  await page.getByRole('tab', { name: 'Araçlarım' }).click()
+  await page.waitForSelector('.tools-grid')
+  const toolText = await page.locator('.tools-grid').innerText()
+  assert.match(toolText, /ECC/)
+  assert.match(toolText, /anydoc/)
+  assert.equal(await page.locator('.tool-card').count(), 2)
   assert.deepEqual(failures, [], `Sayfa hatası: ${failures.join(' | ')}`)
 
-  console.log('PASS: Dönüştür sekmesi CSV dosyasını tarayıcıda Markdowna çevirdi.')
+  console.log('PASS: Dönüştür sekmesi CSV’yi Markdowna çevirdi; Araçlarım sayfası açılıyor.')
 } finally {
   await browser.close()
 }
