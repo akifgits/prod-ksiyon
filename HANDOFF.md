@@ -17,6 +17,7 @@ npm test          # node:test, 10 test
 npm run build     # vite build
 npm run lint      # ESLint (flat config)
 npm run coverage  # c8, src/lib için %80 eşiği (şu an %100)
+npm run test:browser  # Chrome gerekli; dev sunucusu açık olmalı
 ```
 
 Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra tarayıcıda Ctrl+F5 gerekir.
@@ -34,6 +35,7 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
 | `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
 | `tests/*.test.js` | 15 test (filtre, proje verisi, dönüştürme hataları) |
+| `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür sekmesini test eder (`npm run test:browser`) |
 | `DESIGN.md`, `design-tokens.json` | Tasarım kararları ve token seti |
 | `public/` | `aas-ikon.jpg` (60x60), `cati-kurban-logo.png` (128x128), `bilgi-kasa-logo.png` (128x128) |
 | `resim/` | Kullanıcının orijinal logoları + indirilen yüksek çözünürlüklü kaynaklar |
@@ -89,7 +91,7 @@ Notlar:
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
 - Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu). Commit'ler yerel, remote eklenmedi.
 - `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
-- Dönüştürücü WASM'ı tarayıcıda elle test edilmedi; otomatik testler yalnızca hata mesajlarını kapsıyor.
+- İki WASM hatası düzeltildi ve tarayıcı smoke testiyle doğrulandı: (1) Vite dev'de wasm URL'si HTML'e düşüyordu → `?url` import'u; (2) `init()` dönüşü (ham exports) modül sanılmıştı → modül namespace'i tutuluyor.
 
 ## 8. Geri dönüş
 

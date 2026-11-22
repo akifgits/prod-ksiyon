@@ -7,9 +7,12 @@ let wasmPromise = null
 
 function loadWasm() {
   if (!wasmPromise) {
-    wasmPromise = import('@firecrawl/anydoc-wasm').then((module) =>
-      module.default({ module_or_path: wasmUrl }),
-    )
+    // init() ham wasm exports'unu döndürür; biz sarmalanmış API için
+    // modül namespace'ini tutmalıyız.
+    wasmPromise = import('@firecrawl/anydoc-wasm').then(async (module) => {
+      await module.default({ module_or_path: wasmUrl })
+      return module
+    })
   }
   return wasmPromise
 }

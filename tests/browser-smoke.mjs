@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright-core'
+
+const BASE = process.env.AAS_URL || 'http://localhost:5173/'
+
+const browser = await chromium.launch({
+  channel: 'chrome',
+  headless: true,
+  args: ['--no-sandbox'],
+})
+
+try {
+  const page = await browser.newPage()
+  const failures = []
+  page.on('pageerror', (error) => failures.push(error.message))
+
+  await page.goto(BASE, { waitUntil: 'networkidle' })
+  await page.getByRole('tab', { name: 'Dönüştür' }).click()
+  await page.waitForSelector('.dropzone', { timeout: 20000 })
+
+  await page.locator('#dosya-sec').setInputFiles({
+    name: 'test.csv',
+    mimeType: 'text/csv',
+    buffer: Buffer.from('a;b\n1;2\n'),
+  })
+
+  await page.waitForSelector('.result-panel', { timeout: 15000 })
+  const markdown = await page.locator('.result-code').innerText()
+  assert.match(markdown, /a \| b/)
+  assert.match(markdown, /1 \| 2/)
+
+  const notices = await page.locator('.notice').allInnerTexts()
+  assert.deepEqual(notices, [], `Beklenmeyen hata: ${notices.join(' | ')}`)
+  assert.deepEqual(failures, [], `Sayfa hatası: ${failures.join(' | ')}`)
+
+  console.log('PASS: Dönüştür sekmesi CSV dosyasını tarayıcıda Markdowna çevirdi.')
+} finally {
+  await browser.close()
+}
