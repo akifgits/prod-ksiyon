@@ -87,6 +87,7 @@ Notlar:
   - **REKLAM ajanı 22 Kasım'da kullanıcının kendi `D:\zeni\Ajanlarim\sosyal-medya-ajani` klasöründen uyarlandı:** 5 beceri (hesap/ses analizi, aylık plan, paylaşım yazımı, ürün-mağaza metni, yorum-mesaj cevapları) + "asla" kuralları tek sistem prompt'una sığdırıldı. AAS'teki Ofis kartı (`src/data/agents.js`) ve yedek prompt (`server/agent-prompts.js`) de güncellendi.
 - **AAS Ofis sekmesi**: CSS ile çizilmiş animasyonlu ofis (pencere, tahta, bitki, masalar, monitörler). 5 masadan birine tıklayınca rol, açıklama, **Yapabildikleri** (5 maddeli yetenek listesi), **Nasıl kullanılır?** (hazır örnek cümleler), çağırma talimatı ve tanım dosyası yolu gösterilir. Veri `src/data/agents.js` içinde.
 - Hareket azaltma (`prefers-reduced-motion`) destekli.
+- **22 Kasım:** kullanıcının `D:\zeni\Ajanlarim` klasörü Ofis rolleriyle uyumlandı (eşleştirme + not ekleme; silme/yeni klasör yok). `AGENTS.md` içinde "Ofis ile uyum" tablosu; GÜVENLİK↔kurucu-ve-guvenlik, TASARIMCI↔site-ajani, REKLAM↔sosyal-medya-ajani, ARAŞTIRMACI↔rakip-ve-pazar-arastirma-ajani. MÜDÜR'ün yerel karşılığı yok, global Ofis ajanı kullanılır.
 
 ### Araçlarım sayfası (22 Kasım 2026)
 
