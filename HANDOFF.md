@@ -13,11 +13,12 @@ Stack: **React 18.3 + Vite 5.3 + Tailwind yok (plain CSS + custom properties) + 
 ```powershell
 cd D:\zeni\AAS
 npm run dev       # http://localhost:5173
-npm test          # node:test, 21 test
+npm test          # node:test, 27 test
 npm run build     # vite build
 npm run lint      # ESLint (flat config)
 npm run coverage  # c8, src/lib için %80 eşiği (şu an %100)
 npm run test:browser  # Chrome gerekli; dev sunucusu açık olmalı
+npm start             # production: dist/ + /api sunucusu (port 4173)
 ```
 
 Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra tarayıcıda Ctrl+F5 gerekir.
@@ -42,6 +43,10 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım sekmelerini test eder (`npm run test:browser`) |
 | `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
 | `tests/agents.test.js` | 5 ajan kaydının doğrulanması |
+| `server/agent-handler.js` | `/api/agent` ve `/api/agent/status` — anahtar sunucuda, modele sistem prompt'u + görev gönderir |
+| `server/agent-prompts.js` | Global ajan dosyalarından prompt okur (yoksa yedek prompt) |
+| `server/index.js` | Production sunucusu: `dist/` + API |
+| `tests/agent-handler.test.js`, `tests/agent-prompts.test.js` | API ve prompt testleri (mock fetch, gerçek çağrı yok) |
 | `DESIGN.md`, `design-tokens.json` | Tasarım kararları ve token seti |
 | `public/` | `aas-ikon.jpg` (60x60), `cati-kurban-logo.png` (128x128), `bilgi-kasa-logo.png` (128x128) |
 | `resim/` | Kullanıcının orijinal logoları + indirilen yüksek çözünürlüklü kaynaklar |
@@ -63,6 +68,15 @@ Notlar:
 - Kullanıcı verdiği `github.com/akifgits/cati-kurban-web-site` adresi **404**'tü; doğrusu `akifgits/cati` idi. Canlı site `aas.liveblog365.com` JS çerez doğrulaması kullanır (botlara kapalı, tarayıcıda açılır).
 - Logolar: AAS ikonu kullanıcının `resim/aas-ikon.jpg` dosyası; ÇATI logosu canlı siteden indirilip 128px'e küçültüldü; Bilgi Kasası ikonu PWA'dan (`/pwa-512x512.png`) alındı.
 - Yeni kart eklemek için `src/data/projects.js` dizisine nesne ekle; `logo` için görseli `public/` altına koy.
+
+### Site üzerinden ajan çalıştırma (22 Kasım 2026)
+
+- Ofis sekmesindeki **"Görev ver"** alanı gerçekten çalışır: POST `/api/agent` → sunucu ajanın sistem prompt'unu + kullanıcı görevini modele gönderir, cevabı kutuda gösterir.
+- Anahtar **asla tarayıcıya gönderilmez**; `.env` içinde sunucu tarafında tutulur.
+- Kurulum: `.env.example` → `.env` kopyala, `AGENT_API_KEY` doldur. Varsayılan OpenAI-compatible: `AGENT_API_URL=https://api.openai.com/v1`, `AGENT_MODEL=gpt-4o-mini`. Anthropic için `AGENT_PROVIDER=anthropic`, `AGENT_API_URL=https://api.anthropic.com/v1`, model ayarla.
+- Anahtar yokken arayüz kurulum uyarısı gösterir; API 503 döner (doğrulandı).
+- **Kullanıcı onayı bekliyor:** hangi model/anahtar kullanılacak? Şu an ortamda hiçbir API anahtarı yok, bu yüzden gerçek çağrı yapılamadı — testler mock ile geçti.
+- Uyarı: görev metni dış model API'sine gider; gizli bilgi yazılmamalı. Model araç kullanamaz (dosya/shell yok), yalnızca metin üretir.
 
 ### Ajan sistemi (22 Kasım 2026)
 
@@ -112,6 +126,7 @@ Notlar:
 ## 7. Bekleyen işler
 
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
+- Site içi ajan çağrısı için `AGENT_API_KEY` kullanıcı tarafından girilmeli (şu an yok).
 - Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi). HEAD = `b28b17f`. Commit'ler yerel, remote eklenmedi.
 - `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
 - İki WASM hatası düzeltildi ve tarayıcı smoke testiyle doğrulandı: (1) Vite dev'de wasm URL'si HTML'e düşüyordu → `?url` import'u; (2) `init()` dönüşü (ham exports) modül sanılmıştı → modül namespace'i tutuluyor.

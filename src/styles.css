@@ -983,6 +983,88 @@ body {
   word-break: break-word;
 }
 
+.agent-task {
+  margin-top: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.agent-task-head h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.agent-task-note {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.agent-task textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 84px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.agent-task textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.agent-task-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.agent-task-actions .btn {
+  flex: none;
+}
+
+.agent-task-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.agent-task .notice code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.agent-reply {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px;
+  background: var(--surface);
+}
+
+.agent-reply strong {
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.agent-reply p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
 @media (max-width: 760px) {
   .office-desks {
     grid-template-columns: repeat(3, minmax(0, 1fr));

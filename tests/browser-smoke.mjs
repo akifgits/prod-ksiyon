@@ -14,6 +14,17 @@ try {
   const failures = []
   page.on('pageerror', (error) => failures.push(error.message))
 
+  await page.route('**/api/agent/status', (route) =>
+    route.fulfill({ status: 200, contentType: 'application/json', body: '{"configured":true}' }),
+  )
+  await page.route('**/api/agent', (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: '{"reply":"TEST yanıtı: görev alındı."}',
+    }),
+  )
+
   await page.goto(BASE, { waitUntil: 'networkidle' })
   await page.getByRole('tab', { name: 'Dönüştür' }).click()
   await page.waitForSelector('.dropzone', { timeout: 20000 })
@@ -46,8 +57,13 @@ try {
   const officeName = await page.locator('.agent-detail h3').innerText()
   assert.equal(officeName, 'ARAŞTIRMACI')
 
+  await page.locator('#agent-gorev').fill('Test görevi')
+  await page.getByRole('button', { name: 'Gönder' }).click()
+  await page.waitForSelector('.agent-reply')
+  assert.match(await page.locator('.agent-reply').innerText(), /TEST yanıtı/)
+
   assert.deepEqual(failures, [], `Sayfa hatası: ${failures.join(' | ')}`)
-  console.log('PASS: Dönüştür, Araçlarım ve Ofis sekmeleri çalışıyor.')
+  console.log('PASS: Dönüştür, Araçlarım, Ofis ve ajan çağrısı çalışıyor.')
 } finally {
   await browser.close()
 }

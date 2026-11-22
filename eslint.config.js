@@ -6,7 +6,7 @@ export default [
   { ignores: ['dist/**', 'node_modules/**', 'public/**', 'resim/**', '.claude/**', '.opencode/**'] },
   js.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx}', 'tests/**/*.{js,mjs}', '*.{js,mjs}'],
+    files: ['src/**/*.{js,jsx}', 'tests/**/*.{js,mjs}', 'server/**/*.js', '*.{js,mjs}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
