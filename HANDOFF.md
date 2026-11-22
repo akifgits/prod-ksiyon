@@ -39,8 +39,8 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
 | `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
 | `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
-| `tests/*.test.js` | 21 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar) |
-| `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım sekmelerini test eder (`npm run test:browser`) |
+| `tests/*.test.js` | 27 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar, API/prompt) |
+| `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım + Ofis ve ajan çağrısını test eder (`npm run test:browser`) |
 | `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
 | `tests/agents.test.js` | 5 ajan kaydının doğrulanması |
 | `server/agent-handler.js` | `/api/agent` ve `/api/agent/status` — anahtar sunucuda, modele sistem prompt'u + görev gönderir |
@@ -89,13 +89,13 @@ Notlar:
 
 ### Araçlarım sayfası (22 Kasım 2026)
 
-- Üstte üç sekme var: **Projeler / Dönüştür / Araçlarım**.
+- Üstte dört sekme var: **Projeler / Dönüştür / Araçlarım / Ofis**.
 - Araçlarım sayfası ECC ve anydoc kartlarını gösterir: ne olduğu, sürüm, global kurulum yeri, kullanım örnekleri, gizlilik notu ve resmi bağlantılar.
 - İçerik `src/data/tools.js` içinde; güncelleme oradan yapılır.
 
 ### Doküman dönüştürücü (22 Kasım 2026)
 
-- Üstte **Projeler / Dönüştür** sekmeleri var. Dönüştür sekmesi `@firecrawl/anydoc-wasm` kullanır.
+- Dönüştür sekmesi `@firecrawl/anydoc-wasm` kullanır (üstte 4 sekme: Projeler / Dönüştür / Araçlarım / Ofis).
 - Kaynak: `firecrawl/anydoc` (MIT, Rust). WASM sürümü dosyaları **yalnızca tarayıcıda** işler; hiçbir veri gönderilmez. Hosted OCR yok — taranmış PDF için anlamlı hata gösterilir.
 - İlk açılışta 6,7 MB WASM indirilir; dynamic import ile ayrı chunk olarak gelir, ana paket küçük kalır.
 - Desteklenenler: doc, docx, odt, rtf, epub, pdf, ppt, pptx, xls, xlsx, ods, csv. 20 MB sınırı.
@@ -129,7 +129,7 @@ Notlar:
 
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
 - Site içi ajan çağrısı **şimdilik kapalı** (seçenek 1). `AGENT_API_KEY` girilmedi; istenirse sonradan açılır.
-- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi). HEAD = `b28b17f`. Commit'ler yerel, remote eklenmedi.
+- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi), `c374396` (MÜDÜR düzeltmeleri), `a25e3fe` (site ajan API), `cd8e1f8` (seçenek 1), `ae86df5` (iş bilgisayarı notu). HEAD = `ae86df5`. Commit'ler yerel, remote eklenmedi.
 - `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
 - İki WASM hatası düzeltildi ve tarayıcı smoke testiyle doğrulandı: (1) Vite dev'de wasm URL'si HTML'e düşüyordu → `?url` import'u; (2) `init()` dönüşü (ham exports) modül sanılmıştı → modül namespace'i tutuluyor.
 
