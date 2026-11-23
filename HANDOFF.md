@@ -95,9 +95,16 @@ Notlar:
 
 ### Araçlarım sayfası (22 Kasım 2026)
 
-- Üstte beş sekme var: **Projeler / Dönüştür / Araçlarım / Ofis / Araştırmalar**.
+- Üstte yedi sekme var: **Projeler / Dönüştür / Araçlarım / Ofis / Araştırmalar / Yapılacaklar / Çıktılar**.
 - Araçlarım sayfası ECC, anydoc, HyperFrames ve Marketing Skills kartlarını gösterir: ne olduğu, sürüm, global kurulum yeri, kullanım örnekleri, gizlilik notu ve resmi bağlantılar.
 - İçerik `src/data/tools.js` içinde; güncelleme oradan yapılır.
+
+### Yapılacaklar ve Çıktılar sekmeleri (23 Kasım 2026)
+
+- Araştırmalar sekmesinin yanına **Yapılacaklar** ve **Çıktılar** eklendi. Veri: `src/data/todos.js` (6 kayıt) ve `src/data/outputs.js` (4 kayıt); bileşenler: `src/components/Todos.jsx`, `src/components/Outputs.jsx`. Stiller `src/styles.css` içinde `.task-*` / `.output-*` sınıflarıyla eklendi.
+- Yapılacaklar: 5 kartın canlı adresi, site içi ajan anahtarı kararı, tanıtım paketindeki `[doldur: ...]` alanları, Kurban videosunda iletişim/logo, merkez güncellemesi onayı ve SkillSpector'ın görmediği dosyalar.
+- Çıktılar: sesli/sessiz Kurban tanıtım videoları (1080x1920, 16.4 sn), AAS tanıtım paketi (14.4 KB MD) ve `origin/master`'a push edilen 3 commit.
+- Testler: `tests/todos.test.js`, `tests/outputs.test.js` eklendi; `package.json` test listesine girdi. `tests/browser-smoke.mjs` artık 4 araç kartı, 6 yapılacak ve 4 çıktı bekliyor (önceden 2 araç kartı bekliyordu — güncellendi).
 
 ### Marketing Skills (23 Kasım 2026)
 

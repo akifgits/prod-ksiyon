@@ -5,6 +5,8 @@ import Converter from './components/Converter.jsx'
 import ToolsInfo from './components/ToolsInfo.jsx'
 import AgentOffice from './components/AgentOffice.jsx'
 import Research from './components/Research.jsx'
+import Todos from './components/Todos.jsx'
+import Outputs from './components/Outputs.jsx'
 import { typeLabels } from './data/projects.js'
 import { loadProjects } from './lib/supabase.js'
 import { filterProjects } from './lib/filterProjects.js'
@@ -158,6 +160,24 @@ export default function App() {
           >
             Araştırmalar
           </button>
+          <button
+            className={`view-tab${view === 'yapilacaklar' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'yapilacaklar'}
+            onClick={() => setView('yapilacaklar')}
+          >
+            Yapılacaklar
+          </button>
+          <button
+            className={`view-tab${view === 'ciktilar' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'ciktilar'}
+            onClick={() => setView('ciktilar')}
+          >
+            Çıktılar
+          </button>
         </nav>
 
         <main id="icerik">
@@ -248,10 +268,14 @@ export default function App() {
             <Converter />
           ) : view === 'araclar' ? (
             <ToolsInfo />
+          ) : view === 'ofis' ? (
+            <AgentOffice />
           ) : view === 'arastirmalar' ? (
             <Research />
+          ) : view === 'yapilacaklar' ? (
+            <Todos />
           ) : (
-            <AgentOffice />
+            <Outputs />
           )}
         </main>
 

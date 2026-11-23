@@ -1446,6 +1446,121 @@ body {
   }
 }
 
+/* Yapılacaklar ve çıktılar sayfaları */
+.task-list,
+.output-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.task-item,
+.output-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.task-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-weight: 600;
+}
+
+.task-status[data-status='bekliyor'] {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+
+.task-status[data-status='sırada'] {
+  color: var(--indigo);
+  background: var(--indigo-soft);
+}
+
+.task-status[data-status='onay bekliyor'] {
+  color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.task-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-title svg {
+  color: var(--teal);
+  flex: none;
+}
+
+.task-detail {
+  margin: 0;
+  font-size: 13.5px;
+}
+
+.task-next {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.task-next strong {
+  color: var(--ink);
+}
+
+.output-size {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.output-path {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.output-path--link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--teal);
+  text-decoration: none;
+}
+
+.output-path--link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .task-item,
+  .output-item {
+    padding: 14px;
+  }
+}
+
 /* Görünüm sekmeleri */
 .view-tabs {
   display: inline-flex;

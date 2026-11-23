@@ -48,7 +48,9 @@ try {
   const toolText = await page.locator('.tools-grid').innerText()
   assert.match(toolText, /ECC/)
   assert.match(toolText, /anydoc/)
-  assert.equal(await page.locator('.tool-card').count(), 2)
+  assert.match(toolText, /HyperFrames/)
+  assert.match(toolText, /Marketing Skills/)
+  assert.equal(await page.locator('.tool-card').count(), 4)
 
   await page.getByRole('tab', { name: 'Ofis' }).click()
   await page.waitForSelector('.office-desks')
@@ -73,8 +75,27 @@ try {
   assert.match(researchText, /SalonAppy/)
   assert.match(researchText, /OpenBarber/)
 
+  await page.getByRole('tab', { name: 'Yapılacaklar' }).click()
+  await page.waitForSelector('.task-item')
+  assert.equal(await page.locator('.task-item').count(), 6)
+  const todoText = await page.locator('.task-list').innerText()
+  assert.match(todoText, /Merkez güncellemesi onayı/)
+  assert.match(todoText, /Tanıtım paketinde doldurulacak alanlar/)
+
+  await page.getByRole('tab', { name: 'Çıktılar' }).click()
+  await page.waitForSelector('.output-entry')
+  assert.equal(await page.locator('.output-entry').count(), 4)
+  const outputText = await page.locator('.output-list').innerText()
+  assert.match(outputText, /Kurban tanıtım videosu — sesli/)
+  assert.match(outputText, /AAS tanıtım paketi/)
+  assert.match(outputText, /23 Kasım 2026/)
+  await page.locator('.output-entry .research-entry-head').nth(2).click()
+  const outputDetail = await page.locator('.output-entry[open] .research-body').innerText()
+  assert.match(outputDetail, /Ana sayfa metni, 4 haftalık içerik planı/)
+  assert.match(outputDetail, /2026-11-23_reklam_aas-liveblog365-tanitim\.md/)
+
   assert.deepEqual(failures, [], `Sayfa hatası: ${failures.join(' | ')}`)
-  console.log('PASS: Dönüştür, Araçlarım, Ofis, Araştırmalar ve ajan çağrısı çalışıyor.')
+  console.log('PASS: Dönüştür, Araçlarım, Ofis, Araştırmalar, Yapılacaklar, Çıktılar ve ajan çağrısı çalışıyor.')
 } finally {
   await browser.close()
 }
