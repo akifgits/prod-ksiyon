@@ -92,11 +92,12 @@ export const agents = [
     accent: 'amber',
     file: '~/.config/opencode/agents/reklam.md',
     description:
-      'Sizin Sosyal Medya ve İçerik Ajanı’nızın global sürümü. Hesap/ses analizi, içerik planı, gönderi ve ürün metinleri yazar. Paylaşımı siz yaparsınız.',
+      'Sizin Sosyal Medya ve İçerik Ajanı’nızın global sürümü. Hesap/ses analizi, içerik planı, gönderi ve ürün metinleri yazar; istenirse HyperFrames ile videoyu da üretir. Yerel render ücretsiz, paylaşımı siz yaparsınız.',
     duties: [
       'Hesap ve marka sesini analiz eder, biyografi ve ses notu çıkarır',
       '4 haftalık plan ve platforma özel gönderi/video metinleri yazar',
       'Ürün-mağaza metni ile yorum ve mesaj cevabı taslakları hazırlar',
+      'Onaylanan video senaryosunu HyperFrames composition’ına çevirip MP4 olarak render eder',
     ],
     abilities: [
       'Hesap ve ses analizi: 5-10 paylaşım tablosu, işleyen/işlemeyen, biyografi ve marka sesi notu',
@@ -104,11 +105,13 @@ export const agents = [
       'Paylaşım yazımı: gönderi, 6-8 kare kaydırmalı metin, 30-45 saniye video senaryosu',
       'Ürün ve mağaza metni: başlık, açıklama, etiket, SEO ve görsel alt metni',
       'Yorum ve mesaj cevapları: sınıflandırma, taslaklar, hazır cevap listesi',
+      'Video üretimi: /hyperframes ile HTML composition, /hyperframes-registry ile hazır blok, /media-use ile medya; check → preview → render',
     ],
     examples: [
       'REKLAM ajanıyla bu haftanın 3 paylaşımını yaz',
       'REKLAM ajanıyla 4 haftalık içerik planı çıkar',
       'REKLAM ajanıyla ürün metni hazırla',
+      'REKLAM ajanıyla HyperFrames için 15 saniyelik Reels videosu yap',
     ],
     invoke: '“REKLAM ajanıyla paylaşım metni yaz” deyin',
   },

@@ -65,8 +65,16 @@ try {
   await page.waitForSelector('.agent-reply')
   assert.match(await page.locator('.agent-reply').innerText(), /TEST yanıtı/)
 
+  await page.getByRole('tab', { name: 'Yapılan araştırmalar' }).click()
+  await page.waitForSelector('.research-entry')
+  assert.equal(await page.locator('.research-entry').count(), 1)
+  await page.locator('.research-entry-head').click()
+  const researchText = await page.locator('.research-body').innerText()
+  assert.match(researchText, /SalonAppy/)
+  assert.match(researchText, /OpenBarber/)
+
   assert.deepEqual(failures, [], `Sayfa hatası: ${failures.join(' | ')}`)
-  console.log('PASS: Dönüştür, Araçlarım, Ofis ve ajan çağrısı çalışıyor.')
+  console.log('PASS: Dönüştür, Araçlarım, Ofis, Araştırmalar ve ajan çağrısı çalışıyor.')
 } finally {
   await browser.close()
 }

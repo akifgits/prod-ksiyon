@@ -1,4 +1,4 @@
-# AAS — Devir Notu (21 Kasım 2026 · 22 Kasım 2026'da doğrulandı)
+# AAS — Devir Notu (21 Kasım 2026 · 22 Kasım 2026'da doğrulandı · 23 Kasım 2026'da güncellendi)
 
 Bu dosya uzun bir ara sonrası **önce okunmalı**. Kaynak: kullanıcıyla yapılan inceleme + kurulum + uygulama oturumu.
 
@@ -13,7 +13,7 @@ Stack: **React 18.3 + Vite 5.3 + Tailwind yok (plain CSS + custom properties) + 
 ```powershell
 cd D:\zeni\AAS
 npm run dev       # http://localhost:5173
-npm test          # node:test, 28 test
+npm test          # node:test, 31 test
 npm run build     # vite build
 npm run lint      # ESLint (flat config)
 npm run coverage  # c8, src/lib için %80 eşiği (şu an %100)
@@ -35,12 +35,16 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/components/AgentOffice.jsx` | **Ofis sekmesi** — animasyonlu ofis, 5 tıklanabilir ajan masası ve detay paneli |
 | `src/data/agents.js` | Ajanların adı, rengi, görevi ve çağırma talimatı |
 | `src/data/tools.js` | Araç tanıtım içeriği (text verisi; kolay düzenlenir) |
+| `src/data/researches.js` | **Yapılan araştırmaların yapılandırılmış verisi** (başlık, bölümler, kaynak linkleri) |
+| `src/components/Research.jsx` | **Araştırmalar sekmesi** — başlığa tıklanınca açılan ayrıntı paneli |
+| `Yapılan-Araştırmalar.md` | Araştırmanın tam kaynak metni (proje kökü, okunabilir doküman) |
+| `tests/researches.test.js` | Araştırma kayıtlarının eksiksizliği ve URL doğrulaması |
 | `src/lib/convertErrors.js` | Hata kodlarını Türkçe mesaja çevirir, 20 MB boyut kontrolü |
 | `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
 | `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
 | `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
-| `tests/*.test.js` | 28 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar, API/prompt) |
-| `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım + Ofis ve ajan çağrısını test eder (`npm run test:browser`) |
+| `tests/*.test.js` | 31 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar, API/prompt, araştırmalar) |
+| `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım + Ofis + Araştırmalar ve ajan çağrısını test eder (`npm run test:browser`) |
 | `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
 | `tests/agents.test.js` | 5 ajan kaydının doğrulanması |
 | `server/agent-handler.js` | `/api/agent` ve `/api/agent/status` — anahtar sunucuda, modele sistem prompt'u + görev gönderir |
@@ -91,13 +95,30 @@ Notlar:
 
 ### Araçlarım sayfası (22 Kasım 2026)
 
-- Üstte dört sekme var: **Projeler / Dönüştür / Araçlarım / Ofis**.
-- Araçlarım sayfası ECC ve anydoc kartlarını gösterir: ne olduğu, sürüm, global kurulum yeri, kullanım örnekleri, gizlilik notu ve resmi bağlantılar.
+- Üstte beş sekme var: **Projeler / Dönüştür / Araçlarım / Ofis / Araştırmalar**.
+- Araçlarım sayfası ECC, anydoc ve HyperFrames kartlarını gösterir: ne olduğu, sürüm, global kurulum yeri, kullanım örnekleri, gizlilik notu ve resmi bağlantılar.
 - İçerik `src/data/tools.js` içinde; güncelleme oradan yapılır.
+
+### HyperFrames — video üretimi (23 Kasım 2026)
+
+- HeyGen’in Apache-2.0 video editörü kuruldu: **FFmpeg 9.1** (winget, sistem PATH’i) + **CLI v0.9.86** + **6 core skill** (`~/.claude/skills/`: `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `reverse-any-video`, `style-sampling`). Skill’ler global; proje başına kurulum yok.
+- Uçtan uca doğrulama: `D:\zeni\hyperframes-test` projesinde `npm run check` geçti (0 hata), `npm run render` 10 sn / 1920x1080 H.264 MP4 üretti (26 sn). Chrome donanım GPU’su (Intel HD 4600) kullanıldı.
+- AAS’e ekleme: `src/data/tools.js` üçüncü kart olarak **HyperFrames**; `ToolsInfo.jsx` giriş metni + `Video` ikonu; `tests/tools.test.js` üç kartı doğruluyor.
+- REKLAM ajanına **6. beceri** eklendi: `/hyperframes` → HTML composition → `check` → `preview` → `render`. Hazır blok için `/hyperframes-registry`, medya için `/media-use`, seri bölümü için `/style-sampling`, mevcut videoyu birebir yeniden yapmak için `/reverse-any-video`. Kaynak: `~/.config/opencode/agents/reklam.md`; AAS yansıması `src/data/agents.js`, `server/agent-prompts.js`, `tests/agents.test.js`.
+- Yerel render ücretsiz ve API anahtarı istemez; bulut render / Studio Pro / ücretli servis için kullanıcı onayı gerekir (reklam.md “Asla” maddesi). Paylaşımı yine kullanıcı yapar.
+- Not: bu oturumun PATH’i FFmpeg kurulumundan önce alındığı için render komutlarında PATH yenilendi; yeni terminalde ek işlem gerekmez.
+
+### Yapılan araştırmalar sayfası (22 Kasım 2026)
+
+- Üstteki **Araştırmalar** sekmesi `Research.jsx` bileşenini açar; sekme erişilebilir adı "Yapılan araştırmalar".
+- Araştırma başlığına tıklayınca `<details>` açılır, ayrıntılar ve kaynak bağlantıları görünür. Ok işareti döner, ipucu metni "Ayrıntıları gizle"ye değişir. Hareket azaltma desteği var.
+- İlk kayıt: **berber uygulamaları ve yönetim programları** (TR yönetim yazılımları, TR müşteri uygulamaları, global SaaS, açık kaynak/self-hosted).
+- Ayrıntılı kaynak metin proje kökündeki **`Yapılan-Araştırmalar.md`** dosyasında; uygulamanın okuduğu yapılandırılmış veri `src/data/researches.js` içinde. İkisini birlikte güncelle.
+- Yeni araştırma eklemek için `researches` dizisine nesne ekle; `tests/researches.test.js` alanları ve URL'leri doğrular. `npm run test:browser` sekmeyi ve açılır ayrıntıyı da kontrol eder.
 
 ### Doküman dönüştürücü (22 Kasım 2026)
 
-- Dönüştür sekmesi `@firecrawl/anydoc-wasm` kullanır (üstte 4 sekme: Projeler / Dönüştür / Araçlarım / Ofis).
+- Dönüştür sekmesi `@firecrawl/anydoc-wasm` kullanır (üstte 5 sekme: Projeler / Dönüştür / Araçlarım / Ofis / Araştırmalar).
 - Kaynak: `firecrawl/anydoc` (MIT, Rust). WASM sürümü dosyaları **yalnızca tarayıcıda** işler; hiçbir veri gönderilmez. Hosted OCR yok — taranmış PDF için anlamlı hata gösterilir.
 - İlk açılışta 6,7 MB WASM indirilir; dynamic import ile ayrı chunk olarak gelir, ana paket küçük kalır.
 - Desteklenenler: doc, docx, odt, rtf, epub, pdf, ppt, pptx, xls, xlsx, ods, csv. 20 MB sınırı.
@@ -129,6 +150,8 @@ Notlar:
 
 ## 7. Bekleyen işler
 
+- **23 Kasım 2026 — Araştırmalar sekmesi henüz commit edilmedi.** Çalışma ağacı değişiklikleri: `M HANDOFF.md`, `M package.json`, `M src/App.jsx`, `M src/styles.css`, `M tests/browser-smoke.mjs`; yeni dosyalar: `Yapılan-Araştırmalar.md`, `src/components/Research.jsx`, `src/data/researches.js`, `tests/researches.test.js`. Dönüşte istenirse tek commit olarak atılır; remote hâlâ yok.
+- 23 Kasım 2026 doğrulaması: `npm test` 31/31 geçti, `npm run build` başarılı, `npm run lint` temiz, `npm run test:browser` PASS (Araştırmalar sekmesi ve açılır ayrıntı dahil). Dev sunucusu `:5173` açıktı.
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
 - Site içi ajan çağrısı **şimdilik kapalı** (seçenek 1). `AGENT_API_KEY` girilmedi; istenirse sonradan açılır.
 - Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi), `c374396` (MÜDÜR düzeltmeleri), `a25e3fe` (site ajan API), `cd8e1f8` (seçenek 1), `ae86df5` (iş bilgisayarı notu). HEAD = `ae86df5`. Commit'ler yerel, remote eklenmedi.
@@ -138,5 +161,7 @@ Notlar:
 ## 8. Geri dönüş
 
 Yeni oturumda şunu söyleyin: **"D:\zeni\AAS\HANDOFF.md dosyasını oku, kaldığımız yerden devam et."**
+
+23 Kasım 2026 son durumu: kullanıcı ara verdi. Açık tek iş, Araştırmalar sekmesi değişikliklerini commit etmek (onay istenerek); ayrıca 5 kartın canlı adresi ve site içi ajan anahtarı kararı bekliyor.
 
 Kullanıcının tarzı: kısa Türkçe mesajlarla ilerler, somut çıktı ister, risk konusunda temkinli ama "kuralım" derse uygulanmasını bekler. Onay gerektiren işlerde (hook açma, üretim dağıtımı, dışa veri gönderme) tekrar sor.

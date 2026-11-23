@@ -45,4 +45,28 @@ export const tools = [
       { label: 'Tarayıcı demosu', url: 'https://firecrawl.github.io/anydoc/' },
     ],
   },
+  {
+    id: 'hyperframes',
+    name: 'HyperFrames',
+    tagline: 'HTML → MP4 · ajanlar için video',
+    version: '0.9.86',
+    license: 'Apache-2.0',
+    status: 'Global 6 skill · CLI + FFmpeg 9.1 hazır',
+    accent: 'amber',
+    icon: 'video',
+    description:
+      'HeyGen’in açık kaynaklı video editörü. HTML + CSS + JavaScript ile composition yazarsın; headless Chrome her kareyi seek eder, FFmpeg MP4’e kodlar. React veya build adımı yok; ajanlar düz HTML yazabildiği için kodlama ajanlarıyla doğal çalışır.',
+    facts: [
+      'Kurulum: 6 core skill ~/.claude/skills altında; tüm projelerde geçerli',
+      'CLI: npx hyperframes init / check / preview / render — Node 24.14.1 + FFmpeg 9.1 ile doğrulandı',
+      'Aynı girdi aynı çıktı: headless Chrome kareleri + FFmpeg; 10 sn test render 26 sn',
+      'Yerel render ücretsiz; Studio Pro (25 $/ay) yalnız AI video/görsel/modelleri için',
+      'Test projesi: D:\\zeni\\hyperframes-test',
+    ],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/heygen-com/hyperframes' },
+      { label: 'Dokümantasyon', url: 'https://hyperframes.heygen.com/introduction' },
+      { label: 'npm', url: 'https://www.npmjs.com/package/hyperframes' },
+    ],
+  },
 ]

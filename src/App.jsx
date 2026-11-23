@@ -4,6 +4,7 @@ import ProjectCard from './components/ProjectCard.jsx'
 import Converter from './components/Converter.jsx'
 import ToolsInfo from './components/ToolsInfo.jsx'
 import AgentOffice from './components/AgentOffice.jsx'
+import Research from './components/Research.jsx'
 import { typeLabels } from './data/projects.js'
 import { loadProjects } from './lib/supabase.js'
 import { filterProjects } from './lib/filterProjects.js'
@@ -147,6 +148,16 @@ export default function App() {
           >
             Ofis
           </button>
+          <button
+            className={`view-tab${view === 'arastirmalar' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'arastirmalar'}
+            aria-label="Yapılan araştırmalar"
+            onClick={() => setView('arastirmalar')}
+          >
+            Araştırmalar
+          </button>
         </nav>
 
         <main id="icerik">
@@ -237,6 +248,8 @@ export default function App() {
             <Converter />
           ) : view === 'araclar' ? (
             <ToolsInfo />
+          ) : view === 'arastirmalar' ? (
+            <Research />
           ) : (
             <AgentOffice />
           )}

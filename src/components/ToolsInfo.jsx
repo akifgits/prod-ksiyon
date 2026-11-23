@@ -1,7 +1,7 @@
-import { ArrowUpRight, FileText, Sparkles } from 'lucide-react'
+import { ArrowUpRight, FileText, Sparkles, Video } from 'lucide-react'
 import { tools } from '../data/tools.js'
 
-const icons = { sparkles: Sparkles, file: FileText }
+const icons = { sparkles: Sparkles, file: FileText, video: Video }
 
 export default function ToolsInfo() {
   return (
@@ -9,8 +9,9 @@ export default function ToolsInfo() {
       <div className="converter-head">
         <h2 id="araclar-baslik">Kullandığım araçlar</h2>
         <p>
-          Projelerimde işimi kolaylaştıran iki araç: kodlama ajanı için ECC ve doküman dönüştürme
-          için anydoc. İkisi de tüm projelerimde kullanılabilir durumda.
+          Projelerimde işimi kolaylaştıran üç araç: kodlama ajanı için ECC, doküman dönüştürme
+          için anydoc ve HTML’den video üretmek için HyperFrames. Hepsi tüm projelerimde kullanılabilir
+          durumda.
         </p>
       </div>
 
