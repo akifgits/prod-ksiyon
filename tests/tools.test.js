@@ -22,9 +22,9 @@ test('bağlantılar geçerli http(s) adresleri', () => {
   }
 })
 
-test('ECC, anydoc ve HyperFrames kayıtları mevcut', () => {
+test('ECC, anydoc, HyperFrames ve Marketing Skills kayıtları mevcut', () => {
   assert.deepEqual(
     tools.map((tool) => tool.id),
-    ['ecc', 'anydoc', 'hyperframes'],
+    ['ecc', 'anydoc', 'hyperframes', 'marketing-skills'],
   )
 })

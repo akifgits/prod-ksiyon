@@ -24,7 +24,7 @@ test('her ajanın rolü, açıklaması ve çağırma talimatı var', () => {
 test('REKLAM ajanı 5 beceriyi ve HyperFrames video üretimini içeriyor', () => {
   const reklam = agents.find((agent) => agent.id === 'reklam')
   const text = reklam.abilities.join(' ')
-  for (const keyword of ['ses analizi', 'içerik planı', 'video senaryosu', 'mağaza', 'mesaj cevapları', 'hyperframes', 'render']) {
+  for (const keyword of ['ses analizi', 'içerik planı', 'video senaryosu', 'mağaza', 'mesaj cevapları', 'hyperframes', 'render', 'pazarlama skill', 'ad-creative']) {
     assert.match(text, new RegExp(keyword, 'i'), `REKLAM: ${keyword} eksik`)
   }
 })

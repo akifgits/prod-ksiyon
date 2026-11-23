@@ -96,8 +96,16 @@ Notlar:
 ### Araçlarım sayfası (22 Kasım 2026)
 
 - Üstte beş sekme var: **Projeler / Dönüştür / Araçlarım / Ofis / Araştırmalar**.
-- Araçlarım sayfası ECC, anydoc ve HyperFrames kartlarını gösterir: ne olduğu, sürüm, global kurulum yeri, kullanım örnekleri, gizlilik notu ve resmi bağlantılar.
+- Araçlarım sayfası ECC, anydoc, HyperFrames ve Marketing Skills kartlarını gösterir: ne olduğu, sürüm, global kurulum yeri, kullanım örnekleri, gizlilik notu ve resmi bağlantılar.
 - İçerik `src/data/tools.js` içinde; güncelleme oradan yapılır.
+
+### Marketing Skills (23 Kasım 2026)
+
+- `coreyhaines31/marketingskills` (MIT, 62.2k yıldız) kaynaklı **5 skill** kuruldu: `social` 2.6.0, `copywriting` 2.3.6, `content-strategy` 2.1.8, `ad-creative` 2.13.5, `cro` 2.0.6. Yer: `~/.claude/skills`, `~/.agents/skills`, `~/.config/opencode/skills` — global.
+- **Güvenlik süreci:** Kurucu ve Güvenlik Ajanı becerileriyle metin kontrolü + SkillSpector v2.13.3 `--no-llm` taraması yapıldı. SkillSpector için Python 3.12 ve uv kuruldu (Python 3.14'te `yara-python` derlenemiyordu). **Hatırla:** internetten skill kurarken önce kontrol, sonra kurulum; kurulum yalnız `D:\zeni\Ajanlarim` klasörünün içine yapılır, genel beceri klasörlerine dokunulmaz.
+- Tarama: `social`/`copywriting`/`cro` CAUTION (düşük), `content-strategy` CAUTION (HIGH: CMS preview token dokümantasyonu — gürültü), `ad-creative` DO NOT INSTALL/CRITICAL (örnek reklam metnindeki sağlık iddiaları + "Ignoring" kelimesinin anti-refusal sanılması — gürültü olarak sınıflandırıldı). Kullanıcı **5 skill'in tamamını** onayladı.
+- Kural: dış servis tarifleri (`ElevenLabs`, `Remotion`, `npx`, `curl`) izinsiz çalıştırılmaz; `ad-creative` içindeki sağlık iddiası örnekleri kopyalanmaz.
+- REKLAM ajanına **7. beceri** eklendi (`~/.config/opencode/agents/reklam.md`); AAS yansıması `src/data/agents.js`, `server/agent-prompts.js`, `tests/agents.test.js`, Araçlarım kartı `src/data/tools.js` + `ToolsInfo.jsx`, `tests/tools.test.js`.
 
 ### HyperFrames — video üretimi (23 Kasım 2026)
 

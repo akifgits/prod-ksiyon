@@ -69,4 +69,28 @@ export const tools = [
       { label: 'npm', url: 'https://www.npmjs.com/package/hyperframes' },
     ],
   },
+  {
+    id: 'marketing-skills',
+    name: 'Marketing Skills',
+    tagline: 'Pazarlama becerileri · 5 skill',
+    version: '2.x',
+    license: 'MIT',
+    status: 'Global 5 skill · SkillSpector ile tarandı',
+    accent: 'rose',
+    icon: 'megaphone',
+    description:
+      'Corey Haines’in ajanlar için hazırladığı pazarlama becerileri. REKLAM ajanına bağlandı: paylaşım metni, sayfa kopyası, içerik planı, reklam varyasyonu ve dönüşüm optimizasyonu için hazır çerçeveler sunar.',
+    facts: [
+      'Kurulu 5 skill: social 2.6.0, copywriting 2.3.6, content-strategy 2.1.8, ad-creative 2.13.5, cro 2.0.6',
+      'Kurulum yeri: ~/.claude/skills, ~/.agents/skills ve ~/.config/opencode/skills — tüm projelerde geçerli',
+      'REKLAM ajanının 7. becerisi olarak bağlandı; çıktı yine sade Türkçe olur',
+      'Güvenlik: SkillSpector v2.13.3 ile --no-llm tarandı; karar DİKKAT, sonuç birlikte okundu',
+      'Dış servis tarifleri (ElevenLabs, Remotion, npx, curl) izinsiz çalıştırılmaz',
+    ],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/coreyhaines31/marketingskills' },
+      { label: 'Web sitesi', url: 'https://marketing-skills.com' },
+      { label: 'Kurulum rehberi', url: 'https://github.com/coreyhaines31/marketingskills#installation' },
+    ],
+  },
 ]
