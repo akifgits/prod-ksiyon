@@ -154,7 +154,7 @@ Notlar:
 - 23 Kasım 2026 doğrulaması: `npm test` 31/31 geçti, `npm run build` başarılı, `npm run lint` temiz, `npm run test:browser` PASS (Araştırmalar sekmesi ve açılır ayrıntı dahil). Dev sunucusu `:5173` açıktı.
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
 - Site içi ajan çağrısı **şimdilik kapalı** (seçenek 1). `AGENT_API_KEY` girilmedi; istenirse sonradan açılır.
-- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi), `c374396` (MÜDÜR düzeltmeleri), `a25e3fe` (site ajan API), `cd8e1f8` (seçenek 1), `ae86df5` (iş bilgisayarı notu). HEAD = `ae86df5`. Commit'ler yerel, remote eklenmedi.
+- Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi), `c374396` (MÜDÜR düzeltmeleri), `a25e3fe` (site ajan API), `cd8e1f8` (seçenek 1), `ae86df5` (iş bilgisayarı notu), `1e2056a` (Ofis uyum notu), `3e163f6` (Ofis yetenekleri), `309f22d` (REKLAM uyarlama), `3d10313` (HyperFrames + Araştırmalar). 23 Kasım'da `origin` eklendi: `https://github.com/akifgits/selena.git`, `master` branch'i push edildi. Son işlevsel commit: `3d10313` (HyperFrames + Araştırmalar); ardından remote bilgisi için docs commit'i atıldı.
 - `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
 - İki WASM hatası düzeltildi ve tarayıcı smoke testiyle doğrulandı: (1) Vite dev'de wasm URL'si HTML'e düşüyordu → `?url` import'u; (2) `init()` dönüşü (ham exports) modül sanılmıştı → modül namespace'i tutuluyor.
 
@@ -162,6 +162,6 @@ Notlar:
 
 Yeni oturumda şunu söyleyin: **"D:\zeni\AAS\HANDOFF.md dosyasını oku, kaldığımız yerden devam et."**
 
-23 Kasım 2026 son durumu: kullanıcı ara verdi. Açık tek iş, Araştırmalar sekmesi değişikliklerini commit etmek (onay istenerek); ayrıca 5 kartın canlı adresi ve site içi ajan anahtarı kararı bekliyor.
+23 Kasım 2026 son durumu: Araştırmalar sekmesi ve HyperFrames eklemesi commit edilip `origin/master`'a push edildi. Bekleyenler: 5 kartın canlı adresi ve site içi ajan anahtarı kararı.
 
 Kullanıcının tarzı: kısa Türkçe mesajlarla ilerler, somut çıktı ister, risk konusunda temkinli ama "kuralım" derse uygulanmasını bekler. Onay gerektiren işlerde (hook açma, üretim dağıtımı, dışa veri gönderme) tekrar sor.
