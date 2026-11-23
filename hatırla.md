@@ -1,6 +1,6 @@
-# AAS — Devir Notu (21 Kasım 2026 · 22 Kasım 2026'da doğrulandı · 23 Kasım 2026'da güncellendi)
+# AAS — Hatırla (21 Kasım 2026 · 22 Kasım 2026'da doğrulandı · 23 Kasım 2026'da güncellendi)
 
-Bu dosya uzun bir ara sonrası **önce okunmalı**. Kaynak: kullanıcıyla yapılan inceleme + kurulum + uygulama oturumu.
+Bu dosya uzun bir ara sonrası **önce okunmalı**. Kaynak: kullanıcıyla yapılan inceleme + kurulum + uygulama oturumu. "Devir notu" olarak da anılabilir; dosya adı `hatırla.md`'dir.
 
 ## 1. Proje nedir?
 
@@ -105,6 +105,7 @@ Notlar:
 - Yapılacaklar: 5 kartın canlı adresi, site içi ajan anahtarı kararı, tanıtım paketindeki `[doldur: ...]` alanları, Kurban videosunda iletişim/logo, merkez güncellemesi onayı ve SkillSpector'ın görmediği dosyalar.
 - Çıktılar: sesli/sessiz Kurban tanıtım videoları (1080x1920, 16.4 sn), AAS tanıtım paketi (14.4 KB MD) ve `origin/master`'a push edilen 3 commit.
 - Testler: `tests/todos.test.js`, `tests/outputs.test.js` eklendi; `package.json` test listesine girdi. `tests/browser-smoke.mjs` artık 4 araç kartı, 6 yapılacak ve 4 çıktı bekliyor (önceden 2 araç kartı bekliyordu — güncellendi).
+- 23 Kasım ek: tanıtım paketinin HTML görünümü `public/reklam-tanitim-paketi.html` olarak servis ediliyor; Çıktılar kaydında `htmlPath` (orijinal yol) ve `htmlUrl` (tıklanabilir "HTML görünümü aç" bağlantısı) var. Kaynak MD `D:\zeni\Ajanlarim\ciktilar\` altında duruyor.
 
 ### Marketing Skills (23 Kasım 2026)
 
@@ -165,7 +166,7 @@ Notlar:
 
 ## 7. Bekleyen işler
 
-- **23 Kasım 2026 — Araştırmalar sekmesi henüz commit edilmedi.** Çalışma ağacı değişiklikleri: `M HANDOFF.md`, `M package.json`, `M src/App.jsx`, `M src/styles.css`, `M tests/browser-smoke.mjs`; yeni dosyalar: `Yapılan-Araştırmalar.md`, `src/components/Research.jsx`, `src/data/researches.js`, `tests/researches.test.js`. Dönüşte istenirse tek commit olarak atılır; remote hâlâ yok.
+- **23 Kasım 2026 — Araştırmalar sekmesi henüz commit edilmedi.** Çalışma ağacı değişiklikleri: `M hatırla.md`, `M package.json`, `M src/App.jsx`, `M src/styles.css`, `M tests/browser-smoke.mjs`; yeni dosyalar: `Yapılan-Araştırmalar.md`, `src/components/Research.jsx`, `src/data/researches.js`, `tests/researches.test.js`. Dönüşte istenirse tek commit olarak atılır; remote hâlâ yok.
 - 23 Kasım 2026 doğrulaması: `npm test` 31/31 geçti, `npm run build` başarılı, `npm run lint` temiz, `npm run test:browser` PASS (Araştırmalar sekmesi ve açılır ayrıntı dahil). Dev sunucusu `:5173` açıktı.
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
 - Site içi ajan çağrısı **şimdilik kapalı** (seçenek 1). `AGENT_API_KEY` girilmedi; istenirse sonradan açılır.
@@ -175,7 +176,9 @@ Notlar:
 
 ## 8. Geri dönüş
 
-Yeni oturumda şunu söyleyin: **"D:\zeni\AAS\HANDOFF.md dosyasını oku, kaldığımız yerden devam et."**
+Yeni oturumda şunu söyleyin: **"D:\zeni\AAS\hatırla.md dosyasını oku, kaldığımız yerden devam et."**
+
+23 Kasım 2026'da dosya adı **`HANDOFF.md` → `hatırla.md`** olarak değiştirildi (`git mv` ile, geçmiş korundu). `AGENTS.md` ve tanıtım paketindeki kaynak satırı da güncellendi. Eski adı gören yer kalırsa yeni adı kullan.
 
 23 Kasım 2026 son durumu: Araştırmalar sekmesi ve HyperFrames eklemesi commit edilip `origin/master`'a push edildi. Bekleyenler: 5 kartın canlı adresi ve site içi ajan anahtarı kararı.
 

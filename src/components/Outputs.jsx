@@ -49,6 +49,18 @@ export default function Outputs() {
                 ) : (
                   <code className="output-path">{output.path}</code>
                 )}
+                {output.htmlPath && <code className="output-path">{output.htmlPath}</code>}
+                {output.htmlUrl && (
+                  <a
+                    className="output-html-link"
+                    href={output.htmlUrl}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    HTML görünümü aç
+                    <ExternalLink size={13} aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </details>
           )

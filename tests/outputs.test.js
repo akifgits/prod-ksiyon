@@ -20,3 +20,9 @@ test('çıktı kayıtları eksiksiz ve benzersiz', () => {
     )
   }
 })
+
+test('tanıtım paketinin HTML görünümü bağlantısı var', () => {
+  const paket = outputs.find((output) => output.id === 'tanitim-paketi')
+  assert.ok(paket.htmlPath.endsWith('.html'))
+  assert.equal(paket.htmlUrl, '/reklam-tanitim-paketi.html')
+})

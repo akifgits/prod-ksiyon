@@ -93,6 +93,11 @@ try {
   const outputDetail = await page.locator('.output-entry[open] .research-body').innerText()
   assert.match(outputDetail, /Ana sayfa metni, 4 haftalık içerik planı/)
   assert.match(outputDetail, /2026-11-23_reklam_aas-liveblog365-tanitim\.md/)
+  const htmlLink = page.locator('.output-entry[open] .output-html-link')
+  assert.equal(await htmlLink.count(), 1)
+  assert.equal(await htmlLink.getAttribute('href'), '/reklam-tanitim-paketi.html')
+  const htmlResponse = await page.request.get(`${BASE}reklam-tanitim-paketi.html`)
+  assert.equal(htmlResponse.status(), 200)
 
   assert.deepEqual(failures, [], `Sayfa hatası: ${failures.join(' | ')}`)
   console.log('PASS: Dönüştür, Araçlarım, Ofis, Araştırmalar, Yapılacaklar, Çıktılar ve ajan çağrısı çalışıyor.')

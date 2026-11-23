@@ -1,6 +1,6 @@
 # AAS — Ajans Talimatları
 
-Bu proje üzerinde çalışmaya başlamadan önce **`HANDOFF.md` dosyasını oku**. Oturumun tamamı orada özetlendi: ne yapıldı, hangi kararlar alındı, hangi linkler bekliyor, ECC nasıl kuruldu.
+Bu proje üzerinde çalışmaya başlamadan önce **`hatırla.md` dosyasını oku**. Oturumun tamamı orada özetlendi: ne yapıldı, hangi kararlar alındı, hangi linkler bekliyor, ECC nasıl kuruldu.
 
 Kısa kurallar:
 

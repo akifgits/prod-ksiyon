@@ -30,6 +30,8 @@ export const outputs = [
     detail:
       'Ana sayfa metni, 4 haftalık içerik planı, LinkedIn/Instagram/TikTok içerikleri ve 5 reklam hook’u tek dosyada.',
     path: 'D:\\zeni\\Ajanlarim\\ciktilar\\2026-11-23_reklam_aas-liveblog365-tanitim.md',
+    htmlPath: 'D:\\zeni\\Ajanlarim\\ciktilar\\2026-11-23_reklam_aas-liveblog365-tanitim.html',
+    htmlUrl: '/reklam-tanitim-paketi.html',
     size: '14.4 KB',
   },
   {
