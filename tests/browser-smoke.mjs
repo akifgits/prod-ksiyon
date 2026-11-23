@@ -54,13 +54,17 @@ try {
 
   await page.getByRole('tab', { name: 'Ofis' }).click()
   await page.waitForSelector('.office-desks')
-  assert.equal(await page.locator('.desk').count(), 5)
+  assert.equal(await page.locator('.desk').count(), 6)
   await page.locator('.desk').nth(4).click()
   const officeName = await page.locator('.agent-detail h3').innerText()
   assert.equal(officeName, 'ARAŞTIRMACI')
   assert.equal(await page.locator('.agent-section h4').count(), 2)
   assert.equal(await page.locator('.agent-abilities li').count(), 5)
   assert.equal(await page.locator('.agent-examples li').count(), 2)
+
+  await page.locator('.desk').nth(5).click()
+  assert.equal(await page.locator('.agent-detail h3').innerText(), 'KOD')
+  assert.match(await page.locator('.agent-role').innerText(), /uzman kodlamacı/i)
 
   await page.locator('#agent-gorev').fill('Test görevi')
   await page.getByRole('button', { name: 'Gönder' }).click()

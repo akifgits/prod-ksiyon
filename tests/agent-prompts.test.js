@@ -2,8 +2,15 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { AGENT_IDS, loadSystemPrompt } from '../server/agent-prompts.js'
 
-test('beş ajan kimliği tanımlı', () => {
-  assert.deepEqual(AGENT_IDS, ['mudur', 'guvenlik', 'tasarimci', 'reklam', 'arastirmaci'])
+test('altı ajan kimliği tanımlı', () => {
+  assert.deepEqual(AGENT_IDS, [
+    'mudur',
+    'guvenlik',
+    'tasarimci',
+    'reklam',
+    'arastirmaci',
+    'kod',
+  ])
 })
 
 test('her ajan için boş olmayan sistem talimatı var', () => {

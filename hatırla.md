@@ -32,7 +32,7 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/App.jsx` | Filtre (Tümü/Mobil/Web/Araç), arama, özet kutuları, tema, yükleme/boş/hata durumları |
 | `src/components/Converter.jsx` | **Dönüştür sekmesi** — anydoc WASM ile yerel dosya→Markdown. Sürükle-bırak, kopyala, `.md` indir |
 | `src/components/ToolsInfo.jsx` | **Araçlarım sekmesi** — ECC ve anydoc tanıtım sayfası (kurulum, sürüm, kullanım, bağlantılar) |
-| `src/components/AgentOffice.jsx` | **Ofis sekmesi** — animasyonlu ofis, 5 tıklanabilir ajan masası ve detay paneli |
+| `src/components/AgentOffice.jsx` | **Ofis sekmesi** — animasyonlu ofis, 6 tıklanabilir ajan masası ve detay paneli |
 | `src/data/agents.js` | Ajanların adı, rengi, görevi ve çağırma talimatı |
 | `src/data/tools.js` | Araç tanıtım içeriği (text verisi; kolay düzenlenir) |
 | `src/data/researches.js` | **Yapılan araştırmaların yapılandırılmış verisi** (başlık, bölümler, kaynak linkleri) |
@@ -46,7 +46,7 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `tests/*.test.js` | 31 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar, API/prompt, araştırmalar) |
 | `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım + Ofis + Araştırmalar ve ajan çağrısını test eder (`npm run test:browser`) |
 | `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
-| `tests/agents.test.js` | 5 ajan kaydının doğrulanması |
+| `tests/agents.test.js` | 6 ajan kaydının doğrulanması |
 | `server/agent-handler.js` | `/api/agent` ve `/api/agent/status` — anahtar sunucuda, modele sistem prompt'u + görev gönderir |
 | `server/agent-prompts.js` | Global ajan dosyalarından prompt okur (yoksa yedek prompt) |
 | `server/index.js` | Production sunucusu: `dist/` + API |
@@ -85,11 +85,12 @@ Notlar:
 ### Ajan sistemi (22 Kasım 2026)
 
 - **Global ajanlar** (tüm projelerde geçerli): `C:\Users\Tayfur\.config\opencode\agents\`
-  - `mudur.md` (mode: all), `guvenlik.md`, `tasarimci.md`, `reklam.md`, `arastirmaci.md` (subagent)
+  - `mudur.md` (mode: all), `guvenlik.md`, `tasarimci.md`, `reklam.md`, `arastirmaci.md` (subagent), `kod.md` (subagent — **KOD**, uzman kodlamacı; 23 Kasım'da eklendi)
+  - KOD ajanı planlar, yazar, hata ayıklar, test eder ve gözden geçirir; proje talimatlarını önce okur, test/build/lint geçmeden bitmez, riskli adımda onay ister. AAS Ofis kartı `src/data/agents.js` içinde 6. sıradadır; yedek prompt `server/agent-prompts.js` içindedir.
   - Açılışta OpenCode sistem yeni ajanları tanıdı. Kullanım: "MÜDÜR ajanını kullan" vb.
   - Bu dosyalar ECC kurulumunun dışında; ECC yeniden kurulsa da silinmez.
   - **REKLAM ajanı 22 Kasım'da kullanıcının kendi `D:\zeni\Ajanlarim\sosyal-medya-ajani` klasöründen uyarlandı:** 5 beceri (hesap/ses analizi, aylık plan, paylaşım yazımı, ürün-mağaza metni, yorum-mesaj cevapları) + "asla" kuralları tek sistem prompt'una sığdırıldı. AAS'teki Ofis kartı (`src/data/agents.js`) ve yedek prompt (`server/agent-prompts.js`) de güncellendi.
-- **AAS Ofis sekmesi**: CSS ile çizilmiş animasyonlu ofis (pencere, tahta, bitki, masalar, monitörler). 5 masadan birine tıklayınca rol, açıklama, **Yapabildikleri** (5 maddeli yetenek listesi), **Nasıl kullanılır?** (hazır örnek cümleler), çağırma talimatı ve tanım dosyası yolu gösterilir. Veri `src/data/agents.js` içinde.
+- **AAS Ofis sekmesi**: CSS ile çizilmiş animasyonlu ofis (pencere, tahta, bitki, masalar, monitörler). 6 masadan birine tıklayınca rol, açıklama, **Yapabildikleri** (5 maddeli yetenek listesi), **Nasıl kullanılır?** (hazır örnek cümleler), çağırma talimatı ve tanım dosyası yolu gösterilir. Veri `src/data/agents.js` içinde; üstteki sayaç `agents.length` ile dinamiktir.
 - Hareket azaltma (`prefers-reduced-motion`) destekli.
 - **22 Kasım:** kullanıcının `D:\zeni\Ajanlarim` klasörü Ofis rolleriyle uyumlandı (eşleştirme + not ekleme; silme/yeni klasör yok). `AGENTS.md` içinde "Ofis ile uyum" tablosu; GÜVENLİK↔kurucu-ve-guvenlik, TASARIMCI↔site-ajani, REKLAM↔sosyal-medya-ajani, ARAŞTIRMACI↔rakip-ve-pazar-arastirma-ajani. MÜDÜR'ün yerel karşılığı yok, global Ofis ajanı kullanılır.
 

@@ -57,12 +57,12 @@ export default function AgentOffice() {
       <div className="converter-head">
         <h2 id="ofis-baslik">Ajan Ofisi</h2>
         <p>
-          Beş uzman ajan tüm projelerinizde hazır. Bir masaya tıklayarak görevini ve nasıl
-          çağrılacağını görebilirsiniz.
+          {agents.length} uzman ajan tüm projelerinizde hazır. Bir masaya tıklayarak görevini ve
+          nasıl çağrılacağını görebilirsiniz.
         </p>
         <span className="office-online">
           <span className="office-pulse" aria-hidden="true" />
-          5 ajan çevrimiçi
+          {agents.length} ajan çevrimiçi
         </span>
       </div>
 

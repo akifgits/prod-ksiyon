@@ -145,4 +145,32 @@ export const agents = [
     ],
     invoke: '“ARAŞTIRMACI ajanıyla analiz et” deyin',
   },
+  {
+    id: 'kod',
+    name: 'KOD',
+    role: 'Uzman kodlamacı',
+    initial: 'K',
+    color: '#0e7490',
+    accent: 'teal',
+    file: '~/.config/opencode/agents/kod.md',
+    description:
+      'Planlar, yazar, hata ayıklar, test eder ve kodu gözden geçirir. Projenin kurallarını önce okur; değişiklikten sonra test, derleme ve denetimi çalıştırır. Riskli adımda onay ister.',
+    duties: [
+      'İsteği analiz edip kapsamı ve başarı kriterini netleştirir',
+      'En küçük doğru değişikliği yazar, ilgisiz dosyaya dokunmaz',
+      'Test, derleme ve denetim geçmeden işi bitmiş saymaz',
+    ],
+    abilities: [
+      'Plan: hedefi, değişecek dosyaları ve riskli adımları önceden bildirir',
+      'Uygulama: mevcut kalıpları kullanır, yeni bağımlılık için onay ister',
+      'Hata ayıklama: önce hatayı yeniden üretir, nedenini bulup düzeltir',
+      'Test ve doğrulama: önce test yazar, test/build/lint sonucunu raporlar',
+      'Gözden geçirme: güvenlik, okunabilirlik ve performans bulgularını sıralar',
+    ],
+    examples: [
+      'KOD ajanıyla bu değişikliği gözden geçir',
+      'KOD ajanıyla hatayı bul ve düzelt, testleri çalıştır',
+    ],
+    invoke: '“KOD ajanıyla kodla” deyin',
+  },
 ]

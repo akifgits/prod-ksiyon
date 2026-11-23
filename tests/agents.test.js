@@ -2,10 +2,10 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { agents } from '../src/data/agents.js'
 
-test('beş ajan kaydı var ve benzersiz', () => {
-  assert.equal(agents.length, 5)
+test('altı ajan kaydı var ve benzersiz', () => {
+  assert.equal(agents.length, 6)
   const ids = agents.map((agent) => agent.id)
-  assert.equal(new Set(ids).size, 5)
+  assert.equal(new Set(ids).size, 6)
 })
 
 test('her ajanın rolü, açıklaması ve çağırma talimatı var', () => {
@@ -36,4 +36,15 @@ test('MÜDÜR ilk sırada, GÜVENLİK ve ARAŞTIRMACI mevcut', () => {
   assert.ok(names.includes('TASARIMCI'))
   assert.ok(names.includes('REKLAM'))
   assert.ok(names.includes('ARAŞTIRMACI'))
+  assert.ok(names.includes('KOD'))
+})
+
+test('KOD ajanı uzman kodlamacı olarak tanımlı', () => {
+  const kod = agents.find((agent) => agent.id === 'kod')
+  assert.equal(kod.name, 'KOD')
+  assert.match(kod.role, /kodlamacı/i)
+  const text = kod.abilities.join(' ')
+  for (const keyword of ['test', 'hata', 'gözden geçir', 'güvenlik']) {
+    assert.match(text, new RegExp(keyword, 'i'), `KOD: ${keyword} eksik`)
+  }
 })
