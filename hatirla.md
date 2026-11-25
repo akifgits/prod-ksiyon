@@ -198,6 +198,14 @@ Notlar:
 - `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
 - İki WASM hatası düzeltildi ve tarayıcı smoke testiyle doğrulandı: (1) Vite dev'de wasm URL'si HTML'e düşüyordu → `?url` import'u; (2) `init()` dönüşü (ham exports) modül sanılmıştı → modül namespace'i tutuluyor.
 
+### Oturum sonu — ara verildi (25 Kasım 2026)
+
+- Kullanıcı **ara verdiğini** söyledi; oturum burada sonlandı. Yapılacak yeni iş yok, kaldığımız yer aşağıda.
+- Bu oturumda bitenler: OpenCode v2 plugin portu (`ecc.hooks` hatasız), 5 MCP sunucusu kurulumu (GitHub hariç token bekliyor), AAS Araçlarım sekmesine MCP kartları, tüm test/build/lint/browser doğrulamaları, değişikliklerin `origin/master`'a push'u (son commit `ae31cb5`).
+- Kullanıcı GitHub PAT / OAuth kurulumunu **şimdilik yapmayacağını** belirtti. GitHub MCP sunucusu açık ve bağlı (26 araç) ama token boş; araç çağrıları 401 döner. `git push` Credential Manager ile çalışmaya devam eder.
+- AAS dev sunucusu `:5173` bu oturumda başlatıldı (HTTP 200). Oturum kapanınca düşebilir; gerekirse `npm run dev` yeniden başlat.
+- Bekleyenler (değişmedi): GitHub token isteğe bağlı, 5 kartın canlı adresi, e-posta gönderimi (`AAS-postalama-taslagi.eml` hazır, şifre sohbete yazılmaz), site içi ajan anahtarı kararı (kapalı).
+
 ## 8. Geri dönüş
 
 Yeni oturumda şunu söyleyin: **"D:\zeni\AAS\hatirla.md dosyasını oku, kaldığımız yerden devam et."** (Diskteki gerçek ad `hatirla.md`; `hatırla.md` yazsanız da bu dosyayı açın.)
