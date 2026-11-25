@@ -188,7 +188,7 @@ Notlar:
 
 ## 7. Bekleyen işler
 
-- **23 Kasım 2026 — son durum:** Tüm kod değişiklikleri commit edilip `origin/master`'a push edildi; son commit `515152e` (Ofis KOD ajanı). Çalışma ağacında yalnızca gönderim çıktıları duruyor: `AAS-postalama-taslagi.eml` ve `ekran-goruntuleri/` — bunlar commit edilmedi.
+- **25 Kasım 2026 — son durum:** Tüm kod değişiklikleri commit edilip `origin/master`'a push edildi; son commit `a8ecdc8` (MCP sunucuları paneli + OpenCode v2 uyum notları). Arada remote'a başka bir cihazdan `02df5f5` (README'ye selamlama) gelmişti; yerel commit rebase edilerek push yapıldı, çakışma olmadı. Çalışma ağacında yalnızca gönderim çıktıları duruyor: `AAS-postalama-taslagi.eml` ve `ekran-goruntuleri/` — bunlar commit edilmedi. (Önceki son commit: `515152e`, Ofis KOD ajanı.)
 - 23 Kasım 2026 doğrulaması: `npm test` 31/31 geçti, `npm run build` başarılı, `npm run lint` temiz, `npm run test:browser` PASS (Araştırmalar sekmesi ve açılır ayrıntı dahil). Dev sunucusu `:5173` açıktı.
 - 25 Kasım 2026 doğrulaması (MCP kartları sonrası): `npm test` 38/38, `npm run build`, `npm run lint`, `npm run test:browser` PASS. Dev sunucusu `:5173` yeniden başlatıldı ve HTTP 200 dönüyor.
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
