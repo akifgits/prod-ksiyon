@@ -1,6 +1,6 @@
 # AAS — Ajans Talimatları
 
-Bu proje üzerinde çalışmaya başlamadan önce **`hatırla.md` dosyasını oku**. Oturumun tamamı orada özetlendi: ne yapıldı, hangi kararlar alındı, hangi linkler bekliyor, ECC nasıl kuruldu.
+Bu proje üzerinde çalışmaya başlamadan önce **`hatirla.md` dosyasını oku** (eski/adıyla `hatırla.md` — Türkçe `ı` ASCII `i`'ye normalize edildi; diskteki gerçek ad `hatirla.md`'dir). Oturumun tamamı orada özetlendi: ne yapıldı, hangi kararlar alındı, hangi linkler bekliyor, ECC nasıl kuruldu.
 
 Kısa kurallar:
 

@@ -1,7 +1,26 @@
-import { ArrowUpRight, FileText, Megaphone, Sparkles, Video } from 'lucide-react'
+import {
+  ArrowUpRight,
+  BookOpen,
+  Brain,
+  FileText,
+  Github,
+  Megaphone,
+  Monitor,
+  Sparkles,
+  Video,
+  Workflow,
+} from 'lucide-react'
+import { mcps } from '../data/mcps.js'
 import { tools } from '../data/tools.js'
 
 const icons = { sparkles: Sparkles, file: FileText, video: Video, megaphone: Megaphone }
+const mcpIcons = {
+  book: BookOpen,
+  monitor: Monitor,
+  brain: Brain,
+  workflow: Workflow,
+  github: Github,
+}
 
 export default function ToolsInfo() {
   return (
@@ -11,7 +30,8 @@ export default function ToolsInfo() {
         <p>
           Projelerimde işimi kolaylaştıran dört araç: kodlama ajanı için ECC, doküman dönüştürme
           için anydoc, HTML’den video üretmek için HyperFrames ve pazarlama becerileri için
-          Marketing Skills. Hepsi tüm projelerimde kullanılabilir durumda.
+          Marketing Skills. Hepsi tüm projelerimde kullanılabilir durumda. Alt bölümde OpenCode’a
+          eklediğim MCP sunucuları listeleniyor.
         </p>
       </div>
 
@@ -63,6 +83,45 @@ export default function ToolsInfo() {
             </article>
           )
         })}
+      </div>
+
+      <div className="mcp-section" aria-labelledby="mcp-baslik">
+        <div className="mcp-head">
+          <h3 id="mcp-baslik">MCP sunucuları</h3>
+          <p>
+            OpenCode global ayarında tanımlı sunucular. AAS dahil tüm projelerde çalışırlar;
+            tanımlar <code>~/.config/opencode/opencode.json</code> dosyasındadır.
+          </p>
+        </div>
+
+        <div className="mcp-grid">
+          {mcps.map((mcp) => {
+            const Icon = mcpIcons[mcp.icon] || Sparkles
+            const pasif = mcp.status.startsWith('Pasif')
+            return (
+              <article className="mcp-card" data-accent={mcp.accent} key={mcp.id}>
+                <div className="card-head">
+                  <span className="card-icon" aria-hidden="true">
+                    <Icon size={18} strokeWidth={1.8} />
+                  </span>
+                  <span className="card-type">{mcp.purpose}</span>
+                </div>
+                <h4 className="mcp-name">{mcp.name}</h4>
+                <p className="mcp-note">{mcp.note}</p>
+                <div className="card-foot">
+                  <span className={`status ${pasif ? 'status--planlandı' : 'status--aktif'}`}>
+                    <span className="status-dot" aria-hidden="true" />
+                    {mcp.status}
+                  </span>
+                  <a href={mcp.url} target="_blank" rel="noreferrer noopener">
+                    {mcp.tools}
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </a>
+                </div>
+              </article>
+            )
+          })}
+        </div>
       </div>
     </section>
   )

@@ -1239,6 +1239,104 @@ body {
   border-color: var(--line-strong);
 }
 
+/* MCP sunucuları */
+.mcp-section {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.mcp-head h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.mcp-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.mcp-head code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--tone, var(--accent));
+}
+
+.mcp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.mcp-card {
+  --tone: var(--teal);
+  --tone-soft: var(--teal-soft);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mcp-card[data-accent='green'] {
+  --tone: var(--green);
+  --tone-soft: var(--green-soft);
+}
+.mcp-card[data-accent='indigo'] {
+  --tone: var(--indigo);
+  --tone-soft: var(--indigo-soft);
+}
+.mcp-card[data-accent='amber'] {
+  --tone: var(--amber);
+  --tone-soft: var(--amber-soft);
+}
+.mcp-card[data-accent='rose'] {
+  --tone: var(--rose);
+  --tone-soft: var(--rose-soft);
+}
+
+.mcp-card .card-icon {
+  background: var(--tone-soft);
+  color: var(--tone);
+}
+
+.mcp-card .card-type {
+  color: var(--tone);
+  font-size: 12px;
+}
+
+.mcp-name {
+  margin: -2px 0 0;
+  font-size: 15px;
+}
+
+.mcp-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  flex: 1;
+}
+
+.mcp-card .card-foot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.mcp-card .card-foot a:hover {
+  color: var(--accent);
+}
+
 @media (max-width: 640px) {
   .tools-page {
     padding: 18px;

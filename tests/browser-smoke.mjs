@@ -51,6 +51,14 @@ try {
   assert.match(toolText, /HyperFrames/)
   assert.match(toolText, /Marketing Skills/)
   assert.equal(await page.locator('.tool-card').count(), 4)
+  await page.waitForSelector('.mcp-grid')
+  const mcpText = await page.locator('.mcp-grid').innerText()
+  assert.match(mcpText, /Context7/)
+  assert.match(mcpText, /Playwright/)
+  assert.match(mcpText, /Memory/)
+  assert.match(mcpText, /Sequential Thinking/)
+  assert.match(mcpText, /GitHub/)
+  assert.equal(await page.locator('.mcp-card').count(), 5)
 
   await page.getByRole('tab', { name: 'Ofis' }).click()
   await page.waitForSelector('.office-desks')
@@ -81,7 +89,7 @@ try {
 
   await page.getByRole('tab', { name: 'Yapılacaklar' }).click()
   await page.waitForSelector('.task-item')
-  assert.equal(await page.locator('.task-item').count(), 6)
+  assert.equal(await page.locator('.task-item').count(), 7)
   const todoText = await page.locator('.task-list').innerText()
   assert.match(todoText, /Merkez güncellemesi onayı/)
   assert.match(todoText, /Tanıtım paketinde doldurulacak alanlar/)

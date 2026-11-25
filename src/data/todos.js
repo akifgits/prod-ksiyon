@@ -53,4 +53,13 @@ export const todos = [
       'ad-creative skillinde bazı referans dosyaları kısmi tarandı. Görünmez karakterler ve linklerin ardındaki içerik kontrol edilmedi.',
     next: 'Gerekirse ilgili dosyalar tek tek okunur; tarama tek başına karar değildir.',
   },
+  {
+    id: 'mail-gonderimi',
+    title: 'E-posta gönderimi bekliyor',
+    category: 'Posta',
+    status: 'bekliyor',
+    detail:
+      'Ekran görüntüleri ve md dosyaları ahmetakifselen@gmail.com adresine gönderilemedi. Ortamda mail komutu, SMTP ayarı veya e-posta aracı yok; AAS-postalama-taslagi.eml hazır.',
+    next: 'Taslağı e-posta istemcisinde açıp gönder ya da Gmail uygulama şifresini .env içine SMTP_APP_PASSWORD olarak yaz; şifre sohbete yazılmaz.',
+  },
 ]

@@ -1,6 +1,8 @@
 # AAS — Hatırla (21 Kasım 2026 · 22 Kasım 2026'da doğrulandı · 23 Kasım 2026'da güncellendi)
 
-Bu dosya uzun bir ara sonrası **önce okunmalı**. Kaynak: kullanıcıyla yapılan inceleme + kurulum + uygulama oturumu. "Devir notu" olarak da anılabilir; dosya adı `hatırla.md`'dir.
+Bu dosya uzun bir ara sonrası **önce okunmalı**. Kaynak: kullanıcıyla yapılan inceleme + kurulum + uygulama oturumu. "Devir notu" olarak da anılabilir.
+
+**ÖNEMLİ — dosya adı (25 Kasım 2026):** Diskteki gerçek ad **`hatirla.md`** (ASCII `i`). Türkçe `ı` içeren `hatırla.md` biçimi bazı araçlar/platformlar tarafından ASCII `i`'ye normalize edilmiştir. Belgelerde `hatırla.md` görülse de açılacak dosya **`D:\zeni\AAS\hatirla.md`** dosyasıdır; "hatırla.md oku" talimatı bu dosyayı işaret eder.
 
 ## 1. Proje nedir?
 
@@ -13,7 +15,7 @@ Stack: **React 18.3 + Vite 5.3 + Tailwind yok (plain CSS + custom properties) + 
 ```powershell
 cd D:\zeni\AAS
 npm run dev       # http://localhost:5173
-npm test          # node:test, 31 test
+npm test          # node:test, 38 test
 npm run build     # vite build
 npm run lint      # ESLint (flat config)
 npm run coverage  # c8, src/lib için %80 eşiği (şu an %100)
@@ -43,7 +45,7 @@ Dev sunucusu daha önce 5173 portunda açılmıştı. Değişikliklerden sonra t
 | `src/lib/filterProjects.js` | Saf filtreleme fonksiyonu (test edilebilir) |
 | `src/lib/supabase.js` | Env varsa Supabase, değilse yerel liste; hata olursa yerel listeye düşer + uyarı |
 | `src/styles.css` | Design token'ları (`:root` ve `[data-theme=dark]`), kart/grid/responsive stiller |
-| `tests/*.test.js` | 31 test (filtre, proje verisi, dönüştürme hataları, araçlar, ajanlar, API/prompt, araştırmalar) |
+| `tests/*.test.js` | 38 test (filtre, proje verisi, dönüştürme hataları, araçlar, MCP, ajanlar, API/prompt, araştırmalar, yapılacaklar, çıktılar) |
 | `tests/browser-smoke.mjs` | Gerçek Chrome'da Dönüştür + Araçlarım + Ofis + Araştırmalar ve ajan çağrısını test eder (`npm run test:browser`) |
 | `tests/tools.test.js` | Araç kayıtlarının eksiksizliği ve bağlantı geçerliliği |
 | `tests/agents.test.js` | 6 ajan kaydının doğrulanması |
@@ -99,13 +101,15 @@ Notlar:
 - Üstte yedi sekme var: **Projeler / Dönüştür / Araçlarım / Ofis / Araştırmalar / Yapılacaklar / Çıktılar**.
 - Araçlarım sayfası ECC, anydoc, HyperFrames ve Marketing Skills kartlarını gösterir: ne olduğu, sürüm, global kurulum yeri, kullanım örnekleri, gizlilik notu ve resmi bağlantılar.
 - İçerik `src/data/tools.js` içinde; güncelleme oradan yapılır.
+- **25 Kasım 2026:** Araçlarım sekmesine **MCP sunucuları** alt bölümü eklendi. Veri `src/data/mcps.js` (5 kayıt: context7, playwright, memory, sequential-thinking, github), görünüm `src/components/ToolsInfo.jsx` içinde `.mcp-grid` / `.mcp-card`, stiller `src/styles.css` içinde. GitHub kartı "Pasif · PAT bekliyor" olarak işaretli; token girilip `disabled=false` yapılınca açılır.
+- Testler: `tests/mcps.test.js` eklendi ve `package.json` test listesine girdi; `tests/browser-smoke.mjs` artık 5 `.mcp-card` bekliyor. `npm test` 38/38, `npm run build`, `npm run lint`, `npm run test:browser` geçti.
 
 ### Yapılacaklar ve Çıktılar sekmeleri (23 Kasım 2026)
 
-- Araştırmalar sekmesinin yanına **Yapılacaklar** ve **Çıktılar** eklendi. Veri: `src/data/todos.js` (6 kayıt) ve `src/data/outputs.js` (4 kayıt); bileşenler: `src/components/Todos.jsx`, `src/components/Outputs.jsx`. Stiller `src/styles.css` içinde `.task-*` / `.output-*` sınıflarıyla eklendi.
+- Araştırmalar sekmesinin yanına **Yapılacaklar** ve **Çıktılar** eklendi. Veri: `src/data/todos.js` (7 kayıt) ve `src/data/outputs.js` (4 kayıt); bileşenler: `src/components/Todos.jsx`, `src/components/Outputs.jsx`. Stiller `src/styles.css` içinde `.task-*` / `.output-*` sınıflarıyla eklendi.
 - Yapılacaklar: 5 kartın canlı adresi, site içi ajan anahtarı kararı, tanıtım paketindeki `[doldur: ...]` alanları, Kurban videosunda iletişim/logo, merkez güncellemesi onayı ve SkillSpector'ın görmediği dosyalar.
 - Çıktılar: sesli/sessiz Kurban tanıtım videoları (1080x1920, 16.4 sn), AAS tanıtım paketi (14.4 KB MD) ve `origin/master`'a push edilen 3 commit.
-- Testler: `tests/todos.test.js`, `tests/outputs.test.js` eklendi; `package.json` test listesine girdi. `tests/browser-smoke.mjs` artık 4 araç kartı, 6 yapılacak ve 4 çıktı bekliyor (önceden 2 araç kartı bekliyordu — güncellendi).
+- Testler: `tests/todos.test.js`, `tests/outputs.test.js` eklendi; `package.json` test listesine girdi. `tests/browser-smoke.mjs` artık 4 araç kartı, 7 yapılacak ve 4 çıktı bekliyor (önceden 2 araç kartı bekliyordu — güncellendi).
 - 23 Kasım ek: tanıtım paketinin HTML görünümü `public/reklam-tanitim-paketi.html` olarak servis ediliyor; Çıktılar kaydında `htmlPath` (orijinal yol) ve `htmlUrl` (tıklanabilir "HTML görünümü aç" bağlantısı) var. Kaynak MD `D:\zeni\Ajanlarim\ciktilar\` altında duruyor.
 
 ### Marketing Skills (23 Kasım 2026)
@@ -155,6 +159,23 @@ Notlar:
   - `.claude/skills/` (11): bunlar + `tdd-workflow`, `verification-loop`, `database-migrations`, `postgres-patterns`, `security-review`
 - Kaynak repo incelemesi için geçici klasör: `C:\Users\Tayfur\AppData\Local\Temp\opencode\ECC-review\ECC-main` (silinebilir; skill'ler kopyalandı).
 
+### OpenCode v2 plugin uyumu (25 Kasım 2026)
+
+- OpenCode bu makinede **v2.3.2**; ECC 2.2.3'ün plugin'i ise **v1 API** (`export default function`) ile yazılmıştı. "3 plugins failed" hatasının iki nedeni: (1) `@opencode-ai/plugin` eksikti, (2) v2 artık `Plugin.define({ id, setup(ctx) })` istiyor.
+- Çözüm: `C:\Users\Tayfur\.config\opencode` altına `@opencode-ai/plugin@1.19.6` **ve** `@opencode/plugin@2.3.2` kuruldu. Eski V1 dosyası `ecc/v1-hooks.ts` adına taşındı (keşfedilmiyor, yedek).
+- `plugins/index.ts` V2'ye portlandı: id `ecc.hooks`; tool execute before/after, shell env, permission evaluate, compaction context, session event aboneliği ve `changed-files` + `dependency-analyzer` araçları V2 API ile yeniden yazıldı. Profil mantığı (`ECC_HOOK_PROFILE`, `ECC_DISABLED_HOOKS`) korundu.
+- `opencode.json` içindeki eski `"plugin": ["./plugins"]` girdisi kaldırıldı; global keşif `plugins/index.ts` dosyasını zaten yüklüyor (çift yükleme olmasın diye).
+- Doğrulama: `opencode plugin list` → tek `ecc.hooks`, hata yok; `changed-files` ve `dependency-analyzer` araçları Code Mode'da görünüyor ve çalışıyor.
+- Not: ECC yeniden kurulursa bu port ezilebilir; kurulum sonrası `plugins/index.ts` ve `opencode.json` durumunu kontrol et.
+
+### MCP sunucuları (25 Kasım 2026)
+
+- Global config `C:\Users\Tayfur\.config\opencode\opencode.json` içinde `mcp.servers` altına 5 sunucu eklendi: **context7, playwright, memory, sequential-thinking, github**.
+- `opencode mcp list` durumu: context7 ✓, playwright ✓ (25 tool), memory ✓ (9 tool), sequential-thinking ✓ (1 tool), github ○ disabled.
+- **GitHub** için PAT ortamda yok; sunucu `disabled: false` olarak açıldı ve `opencode mcp list` ile **connected** (26 araç) görünüyor. `mcp.servers.github.environment.GITHUB_PERSONAL_ACCESS_TOKEN` alanı hâlâ boş; kullanıcı token'ı **sohbete yazmadan** doğrudan config dosyasına yazmalı ve `opencode reload` çalıştırmalı. Token girilene kadar GitHub araç çağrıları 401 döner. AAS kartı "Bağlı · PAT bekliyor" olarak güncellendi.
+- Context7 ilk denemede `MCP server process exited` verdi; sebep npx önbelleğindeki bozuk `hono` paketiydi (`C:\Users\Tayfur\AppData\Local\npm-cache\_npx\c35ab75beed40a3c` silinip yeniden çalıştırınca düzeldi). Benzer hata tekrarlarsa npx cache temizle.
+- Not: eski `mcp-configs/mcp-servers.json` yalnızca şablondur; OpenCode onu otomatik yüklemiyor, gerçek config `opencode.json`.
+
 ## 6. Verilen kararlar
 
 1. ECC önce **skill-only** olarak kullanıldı, hook'suz global kurulum yapıldı; 22 Kasım'da kullanıcı onayıyla hook'lar açıldı.
@@ -167,17 +188,19 @@ Notlar:
 
 ## 7. Bekleyen işler
 
-- **23 Kasım 2026 — Araştırmalar sekmesi henüz commit edilmedi.** Çalışma ağacı değişiklikleri: `M hatırla.md`, `M package.json`, `M src/App.jsx`, `M src/styles.css`, `M tests/browser-smoke.mjs`; yeni dosyalar: `Yapılan-Araştırmalar.md`, `src/components/Research.jsx`, `src/data/researches.js`, `tests/researches.test.js`. Dönüşte istenirse tek commit olarak atılır; remote hâlâ yok.
+- **23 Kasım 2026 — son durum:** Tüm kod değişiklikleri commit edilip `origin/master`'a push edildi; son commit `515152e` (Ofis KOD ajanı). Çalışma ağacında yalnızca gönderim çıktıları duruyor: `AAS-postalama-taslagi.eml` ve `ekran-goruntuleri/` — bunlar commit edilmedi.
 - 23 Kasım 2026 doğrulaması: `npm test` 31/31 geçti, `npm run build` başarılı, `npm run lint` temiz, `npm run test:browser` PASS (Araştırmalar sekmesi ve açılır ayrıntı dahil). Dev sunucusu `:5173` açıktı.
+- 25 Kasım 2026 doğrulaması (MCP kartları sonrası): `npm test` 38/38, `npm run build`, `npm run lint`, `npm run test:browser` PASS. Dev sunucusu `:5173` yeniden başlatıldı ve HTTP 200 dönüyor.
 - 5 kartın canlı adresi kullanıcıdan bekleniyor (yukarıdaki tablo).
 - Site içi ajan çağrısı **şimdilik kapalı** (seçenek 1). `AGENT_API_KEY` girilmedi; istenirse sonradan açılır.
+- **E-posta gönderilemedi (23 Kasım 2026):** Kullanıcı AAS ekran görüntülerini ve md dosyalarını `ahmetakifselen@gmail.com` adresine göndermek istedi. Ortamda mail komutu, SMTP ayarı veya e-posta MCP aracı olmadığı için **gönderim yapılmadı**. Hazır olanlar: `AAS-postalama-taslagi.eml` (1.89 MB, 10 ek) ve `ekran-goruntuleri/` (8 PNG: 7 sekme + tanıtım paketi HTML). Ekler: `hatırla.md` ve `2026-11-23_reklam_aas-liveblog365-tanitim.md`. Kullanıcı taslağı kendi istemcisinde açıp gönderebilir; ya da Gmail uygulama şifresini **`.env` içine** `SMTP_APP_PASSWORD` olarak yazarsa SMTP ile gönderilebilir. **Şifre sohbete yazılmaz, koda girilmez.**
 - Git commit'leri: `aa6bc7f` (iskelet), `4e93a5a` (lint/coverage), `f04106f` (coverage ignore), `4fd809c` (devirnotu), `af083c2` (dönüştürücü), `7600b75` (WASM URL fix), `89cb51b` (init fix + browser test), `1f316c0` (global durum), `b832c46` (araçlarım), `b28b17f` (ajan sistemi), `c374396` (MÜDÜR düzeltmeleri), `a25e3fe` (site ajan API), `cd8e1f8` (seçenek 1), `ae86df5` (iş bilgisayarı notu), `1e2056a` (Ofis uyum notu), `3e163f6` (Ofis yetenekleri), `309f22d` (REKLAM uyarlama), `3d10313` (HyperFrames + Araştırmalar). 23 Kasım'da `origin` eklendi: `https://github.com/akifgits/selena.git`, `master` branch'i push edildi. Son işlevsel commit: `3d10313` (HyperFrames + Araştırmalar); ardından remote bilgisi için docs commit'i atıldı.
 - `supabase.js` test kapsamı dışında (ortam değişkenine bağımlı); coverage yalnızca `src/lib/**` için ölçülüyor (%100 statements, %96 branch).
 - İki WASM hatası düzeltildi ve tarayıcı smoke testiyle doğrulandı: (1) Vite dev'de wasm URL'si HTML'e düşüyordu → `?url` import'u; (2) `init()` dönüşü (ham exports) modül sanılmıştı → modül namespace'i tutuluyor.
 
 ## 8. Geri dönüş
 
-Yeni oturumda şunu söyleyin: **"D:\zeni\AAS\hatırla.md dosyasını oku, kaldığımız yerden devam et."**
+Yeni oturumda şunu söyleyin: **"D:\zeni\AAS\hatirla.md dosyasını oku, kaldığımız yerden devam et."** (Diskteki gerçek ad `hatirla.md`; `hatırla.md` yazsanız da bu dosyayı açın.)
 
 23 Kasım 2026'da dosya adı **`HANDOFF.md` → `hatırla.md`** olarak değiştirildi (`git mv` ile, geçmiş korundu). `AGENTS.md` ve tanıtım paketindeki kaynak satırı da güncellendi. Eski adı gören yer kalırsa yeni adı kullan.
 
