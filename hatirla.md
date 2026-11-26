@@ -464,4 +464,4 @@ Bu dördü birlikte, aynı oturumda ve aynı bilgilerle güncellenir; biri atlan
   2. `Ajanlarim V0\yapilacaklar.md` — bitenler satırı,
   3. Kök `panel.htm` — "Proje haritaları" sekmesi, Özet kartı, bitenler satırı,
   4. `selena` reposu — yerel `hatirla.md` kopyası bu dosyadan yenilendi; `selena\PROJE-HARITASI.md` kopyalandı.
-- `selena` reposunda **commit/push yapılmadı**; dışa gönderim için sahibin o anki açık onayı gerekir. `projeler\aas\panel.htm` kopyasına dokunulmadı.
+- `selena` reposunda ilk etapta **commit/push yapılmadı**; sahip "onay" dediği için e1dc941 → **3b62be1** commit'i atıldı ve `origin/master`'a push edildi. Doğrulama: yerel HEAD ve `git ls-remote origin refs/heads/master` aynı SHA (`3b62be1a80b183aa842d21610581bc45aa32c309`). Commit mesajı: `docs: hatirla ve proje haritası senkronu`. İki dosya: `hatirla.md`, `PROJE-HARITASI.md`. `projeler\aas\panel.htm` kopyasına dokunulmadı.
