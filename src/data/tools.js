@@ -70,6 +70,30 @@ export const tools = [
     ],
   },
   {
+    id: 'remotion',
+    name: 'Remotion',
+    tagline: 'React ile programatik video',
+    version: '4.0.547',
+    license: 'Remotion License (bireye ücretsiz)',
+    status: 'D:\\zeni\\remotion projesi · yerel render doğrulandı',
+    accent: 'indigo',
+    icon: 'clapperboard',
+    description:
+      'Videoları React bileşenleri olarak yazan çerçeve: her kare kodla hesaplanır, timeline/altyazı/parametre programlanabilir. Headless Chrome ile kareler yakalanır, FFmpeg MP4’e kodlar. HyperFrames’ten farkı: siteye gömülebilir interaktif <Player> ve aynı şablondan toplu kişiselleştirilmiş video üretimi.',
+    facts: [
+      'Kurulum: npx create-video --yes --hello-world remotion — 337 paket, npm audit 0 zafiyet (26 Kasım 2026)',
+      'İlk renderda Chrome Headless Shell (131 MB) kendi iner; FFmpeg gerekmez',
+      'Render: npx remotion render HelloWorld out/video.mp4 — 150 kare / 5 sn / 872 KB MP4 üretildi',
+      'Lisans: bireyler ve 3 çalışanına kadar şirketler ücretsiz (ticari dahil); üstü ücretli Company License',
+      'Proje: D:\\zeni\\remotion (Logo, Title, HelloWorld bileşimleri · 1920x1080 · 30 fps)',
+    ],
+    links: [
+      { label: 'GitHub', url: 'https://github.com/remotion-dev/remotion' },
+      { label: 'Web sitesi', url: 'https://www.remotion.dev' },
+      { label: 'npm', url: 'https://www.npmjs.com/package/remotion' },
+    ],
+  },
+  {
     id: 'marketing-skills',
     name: 'Marketing Skills',
     tagline: 'Pazarlama becerileri · 5 skill',

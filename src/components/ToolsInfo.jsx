@@ -2,6 +2,7 @@ import {
   ArrowUpRight,
   BookOpen,
   Brain,
+  Clapperboard,
   FileText,
   Github,
   Megaphone,
@@ -13,7 +14,7 @@ import {
 import { mcps } from '../data/mcps.js'
 import { tools } from '../data/tools.js'
 
-const icons = { sparkles: Sparkles, file: FileText, video: Video, megaphone: Megaphone }
+const icons = { sparkles: Sparkles, file: FileText, video: Video, megaphone: Megaphone, clapperboard: Clapperboard }
 const mcpIcons = {
   book: BookOpen,
   monitor: Monitor,
@@ -28,10 +29,10 @@ export default function ToolsInfo() {
       <div className="converter-head">
         <h2 id="araclar-baslik">Kullandığım araçlar</h2>
         <p>
-          Projelerimde işimi kolaylaştıran dört araç: kodlama ajanı için ECC, doküman dönüştürme
-          için anydoc, HTML’den video üretmek için HyperFrames ve pazarlama becerileri için
-          Marketing Skills. Hepsi tüm projelerimde kullanılabilir durumda. Alt bölümde OpenCode’a
-          eklediğim MCP sunucuları listeleniyor.
+          Projelerimde işimi kolaylaştıran beş araç: kodlama ajanı için ECC, doküman dönüştürme
+          için anydoc, HTML’den video üretmek için HyperFrames, React ile programatik video için
+          Remotion ve pazarlama becerileri için Marketing Skills. Hepsi tüm projelerimde
+          kullanılabilir durumda. Alt bölümde OpenCode’a eklediğim MCP sunucuları listeleniyor.
         </p>
       </div>
 

@@ -50,7 +50,7 @@ try {
   assert.match(toolText, /anydoc/)
   assert.match(toolText, /HyperFrames/)
   assert.match(toolText, /Marketing Skills/)
-  assert.equal(await page.locator('.tool-card').count(), 4)
+  assert.equal(await page.locator('.tool-card').count(), 5)
   await page.waitForSelector('.mcp-grid')
   const mcpText = await page.locator('.mcp-grid').innerText()
   assert.match(mcpText, /Context7/)
