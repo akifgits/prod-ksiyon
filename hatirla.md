@@ -556,6 +556,7 @@ Sahip dört beceriyi seçti; uzak metinler veri olarak okunup yeniden yazıldı,
 - **Gerçek fayda:** paketin bize kattığı tek şey **ses → Whisper (`large-v3-turbo`, CPU int8) transkript hattı**. Video/anlatan/sosyal metin tarafı bizde zaten var (`video-uretim`, `remotion-video-creation`, `short-video-distribution`). İlk çalıştırmada ~1,5 GB model + Chrome Headless Shell iniyor.
 - **Rapor:** `Ajanlarim V0\ciktilar\2026-11-26_kurucu-guvenlik_animasyon-skill-kontrol.md`. İş listesine "Animasyon skill paketi" bölümü (3 madde) eklendi. Panel Özet'e kart eklendi. **Kurulum, paket kurma, model indirme, render ve SkillSpector taraması yapılmadı.**
 
+<<<<<<< Updated upstream
 ## 30. Remotion kuruldu — yerel video projesi + Araçlarım 5. kart (2026-11-26)
 
 - **İstek:** `https://github.com/remotion-dev/remotion` incelendi ("faydalı olur mu?"); sahip "kuralım, gerekli yerlere yazalım" dedi.
@@ -581,3 +582,12 @@ Sahip dört beceriyi seçti; uzak metinler veri olarak okunup yeniden yazıldı,
 - AAS dev sunucusu `:5173` bu oturumda açıldı; oturum kapanınca düşebilir — gerekirse `npm run dev`.
 - Bekleyenler (değişmedi): 5 kartın canlı adresi, GitHub PAT (isteğe bağlı), e-posta gönderimi (`AAS-postalama-taslagi.eml` hazır), site içi ajan anahtarı (kapalı).
 - Yeni oturum için: `D:\zeni\AAS\hatirla.md` okunsun; 31-32. bölümler bu akşamı özetler.
+=======
+## 30. "hatirla" komutu — durum doğrulaması (2026-11-26, akşam)
+
+- **İstek:** Sahip tek kelime "hatirla" yazdı. 22. bölümdeki dört hedef kuralı uygulandı; `merkez.md` okunmadı, internetten hiçbir şey kurulmadı, dışa veri gönderilmedi.
+- **Ölçülen durum (işe başlamadan önce):** kök `aas-ofis` temiz çalışma ağacı, HEAD `b090721`; `selena` temiz, HEAD `ba7389f`; iki depoda da yerel HEAD = `origin/master` (uzak SHA aynı). Yani 29. bölümdeki animasyon incelemesi zaten gönderilmiş — **eşitleme açığı yok**.
+- **İçerik kontrolü:** kök `hatirla.md` 75.062 bayt / 29 bölüm; `selena\hatirla.md` **birebir aynı boyutta** (75.062 B) — kopya eskimiş değil. Kök `panel.htm` 53.777 bayt, tarih 26 Kasım 2026, "Animasyon skill paketi" kartı (satır 151) ve önceki sekmeler yerinde; içerik kaybı yok.
+- **Yapılan güncellemeler:** (1) bu bölüm, (2) `yapilacaklar.md` bitenler satırı, (3) panel Özet'teki "Eşitleme durumu" kartı güncel SHA'larla (`b090721` / `ba7389f`) yenilendi, (4) `selena\hatirla.md` bu dosyanın son hâliyle tazelendi.
+- **Push:** bu turda yeni commit doğduğu için iki repoda da push **sahibin onayına bağlı**; onaysız gönderim yapılmaz.
+>>>>>>> Stashed changes
