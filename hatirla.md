@@ -622,6 +622,16 @@ Sahip dört beceriyi seçti; uzak metinler veri olarak okunup yeniden yazıldı,
 
 - **Yapılan güncellemeler:** (1) bu bölüm, (2) `Ajanlarim V0\yapilacaklar.md` Bitenler satırı, (3) kört `panel.htm` "Eşitleme durumu" kartı + `VERI.bitenler`, (4) `selena\hatirla.md` senkronu. Kört `panel.htm`'nin kendi içeriği bu turda da düzenlendi (arama/`ara`, `VERI.ajanlar`, Ofis, `ikon`, tarih, `.proje-ikon` 28) ama bu dosya gitignore. `panel2.htm` yeniden tasarlandı (yerel). `projeler\aas\panel.htm`, genel ayar klasörleri, `merkez.md` dokunulmadı.
 - **Push:** onaysız gönderim yok. Onay gelirse kök repoda `git add -A` + tek commit, ardından `.\sync.ps1`, ya da `selena`'da tek repo push; **sır taraması 0; commit'lenmiş birleştirme işareti yazılmaz; kaydedilmemiş işler onaylı.**
+
+## 36. Push tamamlandı (2026-11-27, sahip onayı "push et")
+
+- **Önceki kayıt:** 35. bölüm "onaysız push yapılmadı; onay gelirse…" diyordu; sahip ardından açıkça **"push et"** dedi. Bu turda **yalnız bu onayla** gönderim yapıldı.
+- **Kört `aas-ofis`:** `git pull --rebase --autostash` → **zaten güncel**; `git add -A` önce ~935 üretilmiş dosya stage etti (~900 video karesi + `out/` + `vendor/`…); **`git reset` ile geri alındı** + üretilen `Ajanlarim V0\ciktilar\yeni-tesbih-cizgi-short\` **stage dışı bırakıldı** (diskte kalır, push edilmez); **5 dosya**: `hatirla.md`, `Ajanlarim V0\yapilacaklar.md`, `Ajanlarim V0\AGENTS.md`, `Ajanlarim V0\ajanlar\reklam\AGENT.md`, `Ajanlarim V0\ajanlar\reklam\skills\cizgi-short.md`; commit `docs: hatirla 35. bölüm + panel/ECC senkronu + kayıtlar` → **`4966576`→`7f010f5`, `origin/master`.**
+- **`selena`:** `git pull --rebase` güncel; yalnız `hatirla.md`; `docs: hatirla 35. bölüm senkronu` → **`9a3a17d`→`c0aeba1`, `origin/master`.**
+- **Sır/merge:** staged diff **sır 0**; **conflict-marker-at-line-start 0** (`<<<<<<<` / `=======` / `>>>>>>>` yalnız belge metni).
+- **Korunan:** kört `panel.htm` + `panel2.htm` **gitignore → push edilmedi**; `projeler\aas\panel.htm` dokunulmadı; `merkez.md` okunmadı; **force push / `reset --hard` / `clean` / `git push --force` YOK**; genel ayar klasörleri dokunulmadı; kurulum/ağ-kurulumu yok (push dışa gönderim; onayla yapıldı).
+- **Bu bölüm kendisi** push sonrası eklendi; uzak dal `git ls-remote` ile kontrol edilir. Kalan kaydedilmemiş: üretilen `ciktilar\yeni-tesbih-cizgi-short\` (kört) + `panel.htm`/`panel2.htm` yerel.
+
 ## Selena deposuna özel kayıtlar (senkron çakışması çözülürken korundu; kök numaralandırmayla çakışabilir)
 
 ## 30. Remotion kuruldu — yerel video projesi + Araçlarım 5. kart (2026-11-26)
