@@ -4,6 +4,7 @@ import ProjectCard from './components/ProjectCard.jsx'
 import Converter from './components/Converter.jsx'
 import ToolsInfo from './components/ToolsInfo.jsx'
 import AgentOffice from './components/AgentOffice.jsx'
+import MyAgents from './components/MyAgents.jsx'
 import Research from './components/Research.jsx'
 import Todos from './components/Todos.jsx'
 import Outputs from './components/Outputs.jsx'
@@ -151,6 +152,15 @@ export default function App() {
             Ofis
           </button>
           <button
+            className={`view-tab${view === 'ajanlarim' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'ajanlarim'}
+            onClick={() => setView('ajanlarim')}
+          >
+            Ajanlarım
+          </button>
+          <button
             className={`view-tab${view === 'arastirmalar' ? ' is-active' : ''}`}
             type="button"
             role="tab"
@@ -270,6 +280,8 @@ export default function App() {
             <ToolsInfo />
           ) : view === 'ofis' ? (
             <AgentOffice />
+          ) : view === 'ajanlarim' ? (
+            <MyAgents />
           ) : view === 'arastirmalar' ? (
             <Research />
           ) : view === 'yapilacaklar' ? (

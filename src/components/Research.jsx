@@ -13,7 +13,7 @@ export default function Research() {
       </div>
 
       <div className="research-list">
-        {researches.map((research) => (
+        {[...researches].sort((a, b) => (b.date > a.date ? 1 : b.date < a.date ? -1 : 0)).map((research) => (
           <details className="research-entry" key={research.id}>
             <summary className="research-entry-head">
               <span className="research-meta">
@@ -26,6 +26,19 @@ export default function Research() {
                 </span>
                 <ChevronDown className="research-chevron" size={18} aria-hidden="true" />
               </span>
+              {research.link && (
+                <a
+                  className="research-link"
+                  href={research.link}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  title={research.link}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  {research.link}
+                  <ExternalLink size={11} aria-hidden="true" />
+                </a>
+              )}
               <span className="research-hint research-hint--closed">Ayrıntı için tıkla</span>
               <span className="research-hint research-hint--open">Ayrıntıları gizle</span>
             </summary>

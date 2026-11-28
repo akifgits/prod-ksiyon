@@ -1,5 +1,40 @@
 export const outputs = [
   {
+    id: 'servet-tesbih-3d-video',
+    title: 'Servet Tesbih — 15 sn dikey 3D ürün videosu (sesli)',
+    category: 'REKLAM · 3D ürün videosu',
+    date: '2026-11-28',
+    dateLabel: '28 Kasım 2026',
+    detail:
+      'HyperFrames + Three.js ile kod yazılı çekim: kehribar boncuklu tesbih halkası altın püskülle döner, koyu zeminde tek ışık hikâyesi. Yazılar: SERVET / KİŞİYE ÖZEL / TESBİH · ATÖLYESİ. kg ve fiyat bilgisi yok (sahip isteği). 1080x1920, 30 fps, H.264 + AAC; CC0 sesler whoosh (kamera açılışı) + chime (logo anı). Sessiz ilk sürüm de aynı klasörde duruyor.',
+    path: 'D:\\zeni\\servet-tesbih-3d\\renders\\servet-tesbih-3d_2026-11-28_15-42-00.mp4',
+    size: '≈ 600 KB',
+  },
+  {
+    id: 'kartvizit-servet-tesbih',
+    title: 'Servet Tesbih kartviziti',
+    category: 'Kartvizit Ajanı',
+    date: '2026-11-28',
+    dateLabel: '28 Kasım 2026',
+    detail:
+      'Krem zemin + altın vurgu. D:\\zeni\\tesbih\\servet-tesbih-logo.jpeg gerçek logosu gömülü; unvan “El İşçiliği Tesbih ve Takı”, büyük telefon. Site yayına alınca web satırı sayfadan eklenebilir.',
+    path: 'D:\\zeni\\Ajanlarim\\ciktilar\\2026-11-28_kartvizit_servet-tesbih.html',
+    htmlPath: 'D:\\zeni\\Ajanlarim\\ciktilar\\2026-11-28_kartvizit_servet-tesbih.png',
+    size: '30 KB',
+  },
+  {
+    id: 'kartvizit-cati-kurban',
+    title: 'ÇATI Kurban Organizasyonu kartviziti',
+    category: 'Kartvizit Ajanı',
+    date: '2026-11-28',
+    dateLabel: '28 Kasım 2026',
+    detail:
+      'Krem zemin + yeşil vurgu. Kendi logosu (CATI amblemi) gömülü; unvan “Vekâlet · Kesim · Teslim”, büyük telefon ve aas.liveblog365.com. HTML dosyasını aç, istersen e-postanı sayfadan ekle, “PNG olarak indir” ile tam çözünürlük al.',
+    path: 'D:\\zeni\\Ajanlarim\\ciktilar\\2026-11-28_kartvizit_cati-kurban.html',
+    htmlPath: 'D:\\zeni\\Ajanlarim\\ciktilar\\2026-11-28_kartvizit_cati-kurban.png',
+    size: '56 KB',
+  },
+  {
     id: 'kurban-video-sesli',
     title: 'Kurban tanıtım videosu — sesli',
     category: 'HyperFrames',
@@ -44,5 +79,5 @@ export const outputs = [
       'HyperFrames ve Marketing Skills kartları, REKLAM ajanı becerileri, test ve devirnotu güncellemeleri origin/master’a push edildi.',
     path: 'https://github.com/akifgits/selena',
     size: '3 commit',
-  },
+  }
 ]

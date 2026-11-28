@@ -19,6 +19,21 @@ export const projects = [
     updated: '2026-11',
   },
   {
+    id: 'servet-tesbih',
+    title: 'Servet Tesbih',
+    type: 'web',
+    status: 'aktif',
+    icon: 'globe',
+    logo: '/servet-tesbih-logo.jpeg',
+    accent: 'amber',
+    description:
+      'Premium tesbih ve takı koleksiyonları vitrini. El işçiliği, kişiye özel tasarım ve WhatsApp üzerinden sipariş. KVKK aydınlatma metni yayında; mesafeli satış ve iade metinleri hukuki onay bekliyor.',
+    tags: ['HTML', 'Statik', 'GitHub Pages'],
+    url: 'https://akifgits.github.io/servet-tesbih/',
+    source: 'https://github.com/akifgits/servet',
+    updated: '2026-11',
+  },
+  {
     id: 'kurban-web',
     title: 'Kurban Web',
     type: 'web',

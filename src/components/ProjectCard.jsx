@@ -34,7 +34,7 @@ export default function ProjectCard({ project, index }) {
           {logo ? (
             <img src={logo} alt="" className="card-logo" />
           ) : (
-            <Icon size={19} strokeWidth={1.8} />
+            <Icon size={24} strokeWidth={1.8} />
           )}
         </span>
         <span className="card-type">{typeLabels[project.type] || project.type}</span>

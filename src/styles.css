@@ -389,6 +389,19 @@ body {
   object-fit: contain;
 }
 
+/* Projeler sayfası: logoları biraz büyüt (yalnız .card — Araçlarım/MCP etkilenmez) */
+.card .card-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+}
+
+.card .card-logo {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+}
+
 .card-type {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -1427,6 +1440,216 @@ body {
   color: var(--muted);
   flex: none;
   transition: transform 0.18s ease;
+}
+
+.research-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--accent);
+  text-decoration: none;
+  word-break: break-all;
+  overflow-wrap: anywhere;
+}
+
+.research-link:hover {
+  text-decoration: underline;
+}
+
+.research-link svg {
+  flex: none;
+  opacity: 0.7;
+}
+
+/* Ajanlarım sekmesi */
+.myagents-count {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.myagents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+
+.myagent-card {
+  --tone: var(--teal);
+  --tone-soft: var(--teal-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.myagent-card[data-accent='rose'] {
+  --tone: var(--rose, #a83c53);
+  --tone-soft: var(--rose-soft, rgba(168, 60, 83, 0.08));
+}
+
+.myagent-card[data-accent='indigo'] {
+  --tone: var(--indigo, #3f4bb5);
+  --tone-soft: var(--indigo-soft, rgba(63, 75, 181, 0.08));
+}
+
+.myagent-card[data-accent='amber'] {
+  --tone: var(--amber, #a15c00);
+  --tone-soft: var(--amber-soft, rgba(161, 92, 0, 0.08));
+}
+
+.myagent-card[data-accent='green'] {
+  --tone: var(--green, #166534);
+  --tone-soft: var(--green-soft, rgba(22, 101, 52, 0.08));
+}
+
+.myagent-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.myagent-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.myagent-name {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.myagent-role {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.myagent-summary {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.myagent-abilities {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.myagent-abilities li {
+  padding-left: 16px;
+  position: relative;
+}
+
+.myagent-abilities li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--tone-soft);
+  border: 1.5px solid var(--tone);
+}
+
+.myagent-first {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--tone);
+  background: var(--tone-soft);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.myagent-first svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.myagent-meta {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+}
+
+.myagent-folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+
+.myagent-folder svg {
+  flex: none;
+}
+
+.myagent-folder code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.myagent-office {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.myagent-office:hover {
+  text-decoration: underline;
+}
+
+.myagent-office--none {
+  color: var(--muted);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.myagents-usage {
+  margin-top: 18px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.myagents-usage code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink);
 }
 
 .research-entry[open] .research-chevron {

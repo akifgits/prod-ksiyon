@@ -1,5 +1,32 @@
 export const todos = [
   {
+    id: 'cloudflare-pages',
+    title: 'Cloudflare Pages hesap adımı sahipte',
+    category: 'Projeler',
+    status: 'bekliyor',
+    detail:
+      'servet-tesbih deposu yayına hazır; servet-tesbih.pages.dev adresi 404 (Pages projesi yok). Hesap açma kural gereği sahipte.',
+    next: 'dash.cloudflare.com ücretsiz hesap → Workers & Pages → Pages → Connect to Git → akifgits/servet-tesbih (preset None, build boş, output "/"). Deploy olunca ajan doğrular.',
+  },
+  {
+    id: 'servet-pages-tasima',
+    title: 'servet reposu görünürlük + Pages taşıma',
+    category: 'Projeler',
+    status: 'onay bekliyor',
+    detail:
+      'Karar (hatirla 33): Pages kaynağı akifgits/servet olacak, servet-tesbih silinecek. Görünürlük/Pages/silme adımları sahipte; akifgits.github.io/servet henüz 404.',
+    next: 'Sahip repoyu public yapıp Pages (master/root) açar ve eski repoyu siler; ajan yeni adresi ve eski adresin kapandığını doğrular.',
+  },
+  {
+    id: 'yasal-metin-onayi',
+    title: 'Mesafeli satış ve iade metinlerine hukuki onay',
+    category: 'Servet Tesbih',
+    status: 'onay bekliyor',
+    detail:
+      'KVKK metni tam olarak yayında; mesafeli-satis.html ve iade.html hâlâ TASLAK. Köşeli parantez alanları sahip onayı bekliyor.',
+    next: 'Metinler onaylanınca TASLAK etiketleri kaldırılır, iki repoya (servet + servet-tesbih) push edilir.',
+  },
+  {
     id: 'kart-linkleri',
     title: '5 kartın canlı adresi bekleniyor',
     category: 'Projeler',
@@ -34,15 +61,6 @@ export const todos = [
     detail:
       'Sesli tanıtım videosunda contact değişkeni [doldur: iletişim bilgisi] olarak duruyor. Logo da yok, tipografiyle geçildi.',
     next: 'Bilgi gelirse index.html güncellenip check ve render yeniden çalıştırılır.',
-  },
-  {
-    id: 'merkez-guncellemesi',
-    title: 'Merkez güncellemesi onayı',
-    category: 'Ajanlarım',
-    status: 'onay bekliyor',
-    detail:
-      'REKLAM ajanı, tanıtım paketi satırının merkez.md güncelleme günlüğüne eklenmesini önerdi. Onay olmadan dosyaya yazılmadı.',
-    next: 'Onay verirsen merkez.md dosyasına tek satır olarak eklenir.',
   },
   {
     id: 'tarama-bolgeleri',

@@ -24,6 +24,9 @@ test('araştırma kayıtları eksiksiz ve benzersiz', () => {
 
 test('bağlantılar geçerli http(s) adresleri', () => {
   for (const item of researches) {
+    if (item.link) {
+      assert.match(item.link, /^https?:\/\//, `${item.id}: geçersiz kart bağlantısı`)
+    }
     for (const section of item.sections) {
       for (const row of section.rows || []) {
         if (!row.url) continue

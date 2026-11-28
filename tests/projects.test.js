@@ -46,3 +46,12 @@ test('ÇATI Kurban ön sayfası kaynak ve canlı link ile kayıtlı', () => {
   assert.equal(item.source, 'https://github.com/akifgits/cati')
   assert.equal(item.logo, '/cati-kurban-logo.png')
 })
+
+test('Servet Tesbih vitrini canlı link ve logo ile kayıtlı', () => {
+  const item = projects.find((entry) => entry.id === 'servet-tesbih')
+  assert.ok(item, 'Servet Tesbih kaydı yok')
+  assert.equal(item.type, 'web')
+  assert.equal(item.status, 'aktif')
+  assert.equal(item.url, 'https://akifgits.github.io/servet-tesbih/')
+  assert.equal(item.logo, '/servet-tesbih-logo.jpeg')
+})
