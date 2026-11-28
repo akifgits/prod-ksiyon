@@ -1,5 +1,35 @@
 export const researches = [
   {
+    id: 'kurban-cloudflare-pages',
+    title: "kurban web sitesi Cloudflare Pages'de yayında",
+    category: 'Uygulama',
+    date: '2026-11-29',
+    dateLabel: '29 Kasım 2026',
+    link: 'https://cati-kurban-web-site.ahmetakifselen.workers.dev',
+    summary:
+      'akifgits/cati-kurban-web-site deposu Cloudflare Pages\'e dağıtıldı (Wrangler CLI, sürüm 309d9a22-8a54-41c1-9311-dcf48fb29b5d). Yayın adresi: https://cati-kurban-web-site.ahmetakifselen.workers.dev/. Özel alan https://aas.liveblog365.com/ için DNS CNAME kaydı liveblog365.com panelinde bekleniyor. Cloudflare Free: 500 build/ay, 20.000 dosya/site, 25 MB/dosya, 100 özel alan; 867 MB\'lik repo için yalnız build çıktısı alınmalı, node_modules hariç.',
+    method:
+      'Cloudflare Dashboard → Workers & Pages → Pages → Create → Connect to Git → akifgits/cati-kurban-web-site. Build: Framework preset None, build komutu boş, output directory dist. Proje adı Cati-kurban-web-site. Dağıtım komutu başarıyla tamamlandı (Çıktı: "Başarılı: Yapım tamamlandı."). Özel alan ve DNS CNAME (aas → Cloudflare hedef) adımı sahipte.',
+    sections: [
+      {
+        id: 'durum',
+        heading: 'Durum ve sonraki adımlar',
+        rows: [
+          {
+            name: 'Dağıtım',
+            info: 'https://cati-kurban-web-site.ahmetakifselen.workers.dev — Wrangler sürüm kimliği 309d9a22-8a54-41c1-9311-dcf48fb29b5d.',
+          },
+          {
+            name: 'Özel alan (sahipte)',
+            info: 'Cloudflare Pages → Custom domains → aas.liveblog365.com ekle; liveblog365.com cPanel\'de CNAME kaydı (aas → Cloudflare hedef) oluştur; DNS yayılmasını bekle; https://aas.liveblog365.com/ üzerinden doğrula.',
+          },
+        ],
+      },
+    ],
+    conclusion:
+      'kurban web sitesi Cloudflare Pages\'de yayında; özel alan etkinleştirilmesi bekliyor. Eski ezyro hosting kaldırma kararı sahipte.',
+  },
+  {
     id: 'claude-animated-shorts',
     title: 'claude-animated-shorts incelemesi — DİKKAT, kurulmadı (sahip: "kurma")',
     category: 'Araç incelemesi',

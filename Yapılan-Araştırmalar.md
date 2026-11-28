@@ -332,3 +332,12 @@ YouTube videosundan ("How to Make Viral Animated Shorts Using Claude") çıkan �
 
 - Rapor: `D:\zeni\Ajanlarim\ciktilar\2026-11-28_kurucu-guvenlik_claude-animated-shorts-kontrol.md`
 - hatirla.md ek 36 · AAS Araştırmalar sekmesi (`claude-animated-shorts` kaydı).
+
+## kurban web sitesi Cloudflare Pages'de yayında (2026-11-29)
+
+- **Kaynak:** https://github.com/akifgits/cati-kurban-web-site
+- **Dağıtım:** Cloudflare Pages (Wrangler CLI) · sürüm kimliği `309d9a22-8a54-41c1-9311-dcf48fb29b5d`
+- **Yayın adresi:** https://cati-kurban-web-site.ahmetakifselen.workers.dev/
+- **Özel alan:** https://aas.liveblog365.com/ — Cloudflare Pages Custom domains'e eklenmemiş; DNS CNAME kaydı (`aas` → Cloudflare hedef) liveblog365.com cPanel'de eklenmemiş. Adım sahipte.
+- **Durum:** Dağıtım tamamlandı, özel alan bekleniyor. Eski ezyro hosting kaldırma kararı sahipte.
+- **Not:** 867 MB'lık repo için yalnız build çıktısı alınmalı (`node_modules` hariç); Cloudflare Free sınırı 20.000 dosya/site, 25 MB/dosya.

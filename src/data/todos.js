@@ -9,6 +9,15 @@ export const todos = [
     next: 'dash.cloudflare.com ücretsiz hesap → Workers & Pages → Pages → Connect to Git → akifgits/servet-tesbih (preset None, build boş, output "/"). Deploy olunca ajan doğrular.',
   },
   {
+    id: 'kurban-cloudflare-pages',
+    title: "kurban projesi Cloudflare Pages'de yayında",
+    category: 'Projeler',
+    status: 'bekliyor',
+    detail:
+      "akifgits/cati-kurban-web-site depo Cloudflare Pages'e dağıtıldı: https://cati-kurban-web-site.ahmetakifselen.workers.dev (sürüm 309d9a22-8a54-41c1-9311-dcf48fb29b5d). Özel alan https://aas.liveblog365.com/ için DNS CNAME kaydı liveblog365.com panelinde bekleniyor.",
+    next: "Cloudflare Pages → Custom domains → aas.liveblog365.com ekle; liveblog365.com cPanel'de CNAME (aas → Cloudflare hedef) oluştur; siteyi doğrula. Eski ezyro hosting kaldırma kararı sahipte.",
+  },
+  {
     id: 'servet-pages-tasima',
     title: 'servet reposu görünürlük + Pages taşıma',
     category: 'Projeler',

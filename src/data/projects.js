@@ -15,7 +15,7 @@ export const projects = [
       "Eskişehir ÇATI Kurban Organizasyonu'nun tanıtım sayfası. İslami usullere uygun hijyenik kesim, yerli besi, bayramın 1. günü teslim ve 2027 hisse ön talebi bilgileri.",
     tags: ['HTML', 'Tailwind', 'Tanıtım'],
     url: 'https://aas.liveblog365.com/',
-    source: 'https://github.com/akifgits/cati',
+    source: 'https://github.com/akifgits/cati-kurban-web-site',
     updated: '2026-11',
   },
   {

@@ -43,7 +43,7 @@ test('ÇATI Kurban ön sayfası kaynak ve canlı link ile kayıtlı', () => {
   const item = projects.find((entry) => entry.id === 'cati-kurban-landing')
   assert.ok(item, 'ön sayfa kaydı yok')
   assert.equal(item.url, 'https://aas.liveblog365.com/')
-  assert.equal(item.source, 'https://github.com/akifgits/cati')
+  assert.equal(item.source, 'https://github.com/akifgits/cati-kurban-web-site')
   assert.equal(item.logo, '/cati-kurban-logo.png')
 })
 
