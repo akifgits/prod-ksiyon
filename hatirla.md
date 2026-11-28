@@ -703,6 +703,15 @@ Sahip dört beceriyi seçti; uzak metinler veri olarak okunup yeniden yazıldı,
 - **Numaralandırma notu:** Ana dizin işyeri makinesinin (1–36), ek ev makinesinin (30–35) numaralandırmasını taşır; 33–35 iki tarafta farklı işleri anlatır. Ek başlığındaki uyarı geçerli; referans verirken "ek 33" / "ana 33" ayrımı yapılır.
 - **Bekleyenler (özet):** 5 kartın canlı adresi · site içi ajan anahtarı (kapalı) · e-posta gönderimi (`.eml` hazır) · Cloudflare Pages hesap adımı (sahipte) · `servet` görünürlük/Pages taşıma (33. bölüm, sahipte) · mesafeli/iade metinlerine hukuki onay · işyerindeki `admin.html` yedeğinin footer hedefleri (34. bölüm uyarısı) · `three` bağımlılığı temizliği (onayla).
 
+## 38. MÜDÜR — ücretsiz hosting sistem uyum araştırması (2026-11-28)
+
+- **İstek:** "müdür sistemimle uyumlu free hosting sitelerini araştır." Yöntem: her adayın resmî fiyatlandırma/doküman sayfası salt okundu (webfetch). Hesap açılmadı, kurulum/deploy/push yok, kredi kartı girilmedi. Web search kısıtlı (402) olduğu için erişilemeyen sayfalar (Neocities, Surge) "erişilemedi" olarak işaretlendi.
+- **Rapor:** `D:\zeni\Ajanlarim\ciktilar\2026-11-28_mudur_ucretsiz-hosting-uyum.md` (6 aday karşılaştırıldı: GitHub Pages, Cloudflare Pages, Render, Netlify, Firebase, InfinityFree; sistem kriterleriyle puanlanmadı ama sıralı öneri var).
+- **Ana bulgu:** Zaten canlı `akifgits.github.io/servet-tesbih/` (GitHub Pages) en uygun; kalıcı adres için Cloudflare Pages (+R2 video için) ikinci; Netlify kredi sistemiyle üretim için yetersiz, Firebase 360 MB/gün bantla video için uygun değil, InfinityFree FTP/eski yığın ve doğrulanmamış ticari ToS ile önerilmez.
+- **Öneri sırası:** (1) Servet Tesbih → mevcut GitHub Pages korunsun, özel alan adı istenirse Cloudflare Pages'e taşınsın (sahip onayı ile hesap açma); (2) AAS/selena production'da → Cloudflare Pages (SPA yönlendirme + sınırsız bant); (3) video → Cloudflare Pages + R2.
+- **Kural:** Hiçbirinde hesap açılmayacak/yayın yapılmayacak — hesap açma ve deploy adımları sahipte, her adım önce gösterilecek.
+- **Kayıt:** rapor `Ajanlarim\ciktilar\` içinde yerel kalır (bu makinede o klasör git reposu değil). hatirla notu bu bölümle tamam.
+
 ## 36. claude-animated-shorts incelemesi — DİKKAT, sahip "kurma" dedi (2026-11-28)
 
 - **İstek:** Sahip `https://github.com/mromidev/claude-animated-shorts` adresini verdi; "incele, sistemime faydası olur mu?" dedi. İlk cevap "Kurmadan önce kontrol etmemiz lazım" oldu; Kurucu ve Güvenlik Ajanı'nın `hazir-ajan-kontrol.md` becerisi uygulandı. `merkez.md` okunmadı, hiçbir şey indirilmedi/kurulmadı, uzak metin yalnızca veri sayıldı, komutlar çalıştırılmadı.
@@ -712,3 +721,28 @@ Sahip dört beceriyi seçti; uzak metinler veri olarak okunup yeniden yazıldı,
 - **Fayda kararı:** ~%90 örtüşme — işyerinde **cizgi-short** (Türkçe, aynı mimari, ana 33'te kurulu) + evde Remotion (ek 30) + HyperFrames zaten var; bu depo büyük olasılıkla cizgi-short'un İngilizce aslı. Farkı: ölçülmüş stil sayıları + çok ajanlı görünüm-eşleme döngüsü.
 - **Sahip kararı: "kurma".** Kurulum yok, deneme planı yok, yerel beceri yazılmadı. Rapor: `D:\zeni\Ajanlarim\ciktilar\2026-11-28_kurucu-guvenlik_claude-animated-shorts-kontrol.md`. İleride İngilizce short istenirse ayrı yalıtılmış plan + SkillSpector + onay şartıyla yeniden açılır.
 - **Dört hedef senkronu + push (sahip onayı: "evet", 28 Kasım):** (1) bu bölüm, (2) iş listesi `todos.js` — karar kapandığı için yeni madde yok, (3) panel = AAS: `researches.js`'ye `claude-animated-shorts` kaydı (en üstte) + `Yapılan-Araştırmalar.md`'ye bölüm eklendi, (4) selena reposu commit + push. Rapor dosyası `Ajanlarim\ciktilar\` içinde yerel kalır (bu makinede o klasör git reposu değil). Kesin SHA `git ls-remote` ile doğrulanır.
+
+## 37. Servet Tesbih site simgesi (favicon) eklendi (2026-11-28)
+
+- **İstek:** Sahip `D:\zeni\tesbih\favicon.ico` dosyasının https://akifgits.github.io/servet-tesbih/ sayfasında kullanılmasını istedi.
+- **Teknik not:** Dosya adı `.ico` ama içerik **PNG** (magic `89 PNG`, 76x93, 13.792 bayt, SHA-256 `61507D5B…`). Depolara doğru uzantıyla **`favicon.png`** olarak kondu; `<link rel="icon" type="image/png">` ile bağlandı.
+- **CSP değişikliği (zorunlu):** Eski `img-src data:` dosya olarak favicon'u engelliyordu → `img-src data: 'self'` yapıldı (index + 3 yasal sayfa). Dış kaynak yasağı değişmedi; 'self' aynı köken demek. Sıfır dış kaynak kuralı korundu.
+- **Kapsam:** `index.html` + `yasal/kvkk.html` + `yasal/mesafeli-satis.html` + `yasal/iade.html` (her birinde `../favicon.png`) + `favicon.png`. İki repo senkron: `servet-tesbih` → `a8367fa` (dal **main**) · `servet` → `6c2e009` (dal **master**, readme yayın notuna favicon eklendi). Uzak SHA'lar `git ls-remote` ile doğrulandı.
+- **Doğrulama:** 15/15 yerel kontrol (linkler, CSP, etiket dengesi 7/7-31/31-35/35, PNG magic/boyut) + satır içi JS `node --check` OK + sır taraması 0. Canlı: `favicon.png` HTTP 200 (image/png, 13.792 bayt), index ve üç yasal sayfada icon link var (2. denemede yayıldı).
+- **Not:** `D:\zeni\tesbih\index.html` (git'siz eski kopya) ve işyerindeki `admin.html` yedeği bu değişikliği içermez; admin yalnız `site-data.js` dışa aktardığı için favicon çakışması beklenmez. Bu bölüm yerelde; selena push'u ayrı onay bekler.
+
+## 39. Cloudflare Pages — kurban projesi dağıtıldı (2026-11-29)
+
+- **İstek:** `https://github.com/akifgits/cati-kurban-web-site` deposu Cloudflare Pages'e alınsın, proje adı "kurban", özel alan `https://aas.liveblog365.com/` (zaten ezyro'de canlı, sonra taşınacak). Onay: "evet".
+- **Durum:** Dağıtım tamamlandı.
+  - URL: `https://cati-kurban-web-site.ahmetakifselen.workers.dev`
+  - Sürüm kimliği: `309d9a22-8a54-41c1-9311-dcf48fb29b5d`
+  - Önizleme URL'leri varsayılan açık (wrangler.jsonc'de `preview_urls = false` ile kapatılabilir)
+  - Proje adı: `Cati-kurban-web-site` (istenirse `"kurban"` olarak değiştirilebilir)
+- **Henüz yapılmayan:**
+  - Özel alan adı `aas.liveblog365.com` Cloudflare Pages'e eklenmemiş (Custom domains → Add a domain)
+  - DNS CNAME kaydı (`aas` → Cloudflare hedef) liveblog365.com cPanel'de eklenmemiş — **sahipte**
+  - Eski ezyro hosting kaldırma kararı sizde
+- **Sınırlar:** Cloudflare Pages Free: 20.000 dosya/site, 25 MB/dosya, 500 build/ay. 867 MB'lık repo çok büyük; yalnız build çıktısı alınmalı, `node_modules` hariç.
+- **Kural:** Cloudflare hesabı açma + DNS CNAME kaydı sizin tarafınızdan; her adım önce gösterilir, onaysız deploy/değişiklik yok.
+- **Kayıt:** bu bölüm `hatirla.md`'de yereldir; selena push'u ayrı onay bekler.
