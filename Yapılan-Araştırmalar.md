@@ -296,3 +296,39 @@ Yayına almak içeriği herkese açmak demek — kuralımız gereği her adımı
 onaysız hiçbir hesaba dokunmadan yaparım.
 
 Bu araştırma AAS panelindeki **Araştırmalar** sekmesinde "Ücretsiz yayın hizmetleri" başlığıyla da okunabilir.
+
+## claude-animated-shorts — animasyonlu short becerisi incelemesi
+
+- **Tarih:** 28 Kasım 2026
+- **Kategori:** Araç incelemesi
+- **Yöntem:** Kurucu ve Güvenlik Ajanı, altı başlık. Uzak metin yalnızca veri olarak okundu; kurulum/çalıştırma yok, `merkez.md` okunmadı.
+- **Kaynak:** https://github.com/mromidev/claude-animated-shorts · MIT (kod) · ~17,9 MB / ~90 dosya · 5.335 yıldız · oluşturulma 2026-11-01.
+
+### Sonuç özeti
+
+YouTube videosundan ("How to Make Viral Animated Shorts Using Claude") çıkan ücretsiz Claude becerisi: 55–70 sn dikey animasyonlu hikâye short'u — 3D dünyada 2D karakterler, three.js + Remotion ile yerel render, Python ile sentezlenmiş ses, yapay zekâ video üretimi yok. Kanıtlanmış örnek: "The Bridge That Fell for a Song" (67 sn, 1831 Broughton köprüsü).
+
+**Karar: DİKKAT — kurulmadı. Sahip kararı: "kurma".**
+
+### Temiz bulgular
+
+- 30 kod dosyası / 430.724 bayt desen taraması: ağ çağrısı 0, URL 0, veri sızdırma 0, gizli talimat 0, telemetri 0, base64/eval 0.
+- `subprocess` yalnız `mix.py` ve `short_qa.py` içinde: yerel ffmpeg/ffprobe ile ses ölçümü (ebur128) ve kare QA.
+- Referans malzeme kuralı açık: "never upload, publish or send" — dışarı gönderimi kendisi yasaklıyor; temp temizliğinde kullanıcı onayı istiyor.
+
+### DİKKAT gerekçeleri
+
+1. Kurulum `~/.claude/skills/` → genel ayar klasörü kuralımıza aykırı.
+2. Depo, adı gizli bir kanalın 20 short'undan çıkarılmış 38 kare + 20 temas sayfası (1.200 kare) içeriyor; kod MIT ama kareler değil ("style study only") → ticari işte hukuki gri alan.
+3. "English only" + "Opus max / SendMessage / SendUserFile" → Claude Code'a özgü; OpenCode'da birebir çalışmaz. "Just do it once the script is approved" onay gevşetmesi.
+4. Remotion temp şişmesi: her bundle `public/` (~1,3 GB) kopyalıyor; belgede 60–110 GB doluluk itirafı. `REMOTION_TMP` büyük diske alınmalı.
+5. SkillSpector taraması yapılmadı (bu makinede kurulu değil); JPG kareler ve 7 büyük ölçüm raporu tam okunmadı.
+
+### Sistemimize fayda
+
+**~%90 örtüşme:** işyerinde **cizgi-short** (Burak Özer, Türkçe, aynı mimari) kurulu ve doğrulanmış (hatirla ana 33); evde Remotion (ek 30) + HyperFrames var. Bu depo büyük olasılıkla cizgi-short'un İngilizce aslı. Farkı: 20 short'tan ölçülmüş stil sayıları ve çok ajanlı görünüm-eşleme döngüsü. İstenirse ölçüm yöntemi veri olarak okunup yerel sade Türkçe beceriye dönüştürülebilir (DESIGN.md emsali); kareler ve uzak komutlar alınmadan.
+
+### Kayıtlar
+
+- Rapor: `D:\zeni\Ajanlarim\ciktilar\2026-11-28_kurucu-guvenlik_claude-animated-shorts-kontrol.md`
+- hatirla.md ek 36 · AAS Araştırmalar sekmesi (`claude-animated-shorts` kaydı).

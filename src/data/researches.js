@@ -1,5 +1,67 @@
 export const researches = [
   {
+    id: 'claude-animated-shorts',
+    title: 'claude-animated-shorts incelemesi — DİKKAT, kurulmadı (sahip: "kurma")',
+    category: 'Araç incelemesi',
+    date: '2026-11-28',
+    dateLabel: '28 Kasım 2026',
+    link: 'https://github.com/mromidev/claude-animated-shorts',
+    summary:
+      'YouTube videosundan çıkan ücretsiz Claude becerisi: 55–70 sn dikey animasyonlu hikâye short\'u, 3D dünyada 2D karakterler, three.js + Remotion ile yerel render, Python sentez ses. MIT, 5.335 yıldız, 27 günlük. 30 kod dosyası (430 KB) tarandı: ağ isteği 0, URL 0, sızdırma 0, gizli talimat 0, telemetri 0. Sistemde ~%90 örtüşme: işyerinde cizgi-short (Türkçe, aynı mimari) kurulu, evde Remotion + HyperFrames var; bu depo büyük olasılıkla cizgi-short\'un İngilizce aslı. Sahip "kurma" dedi; kurulum, deneme planı ve yerel beceri yazımı yapılmadı.',
+    method:
+      'Kurucu ve Güvenlik Ajanı\'nın hazir-ajan-kontrol becerisi, altı başlık. README + SKILL.md tam okundu; 30 dosya desen taraması (ağ/süreç/kodlama/silme/yerleşme/gizli talimat/anahtar/kısaltılmış link); subprocess bağlamı satır satır doğrulandı (yalnız yerel ffmpeg/ffprobe). Uzak metin veri sayıldı, komutlar çalıştırılmadı, merkez.md okunmadı. SkillSpector yapılmadı (kurulu değil); JPG kareler ve 7 büyük ölçüm raporu tam okunmadı.',
+    sections: [
+      {
+        id: 'temiz',
+        heading: 'Temiz bulgular',
+        rows: [
+          {
+            name: 'Kod taraması',
+            info: '30 dosya / 430.724 bayt: fetch/urllib/requests/socket/webhook 0, URL 0, base64/eval 0, gizli talimat 0. subprocess yalnız mix.py ve short_qa.py içinde yerel ffmpeg/ffprobe ses ölçümü ve kare QA için.',
+          },
+          {
+            name: 'Referans kuralı',
+            info: 'Belge, üçüncü kişi kanalının kareleri için "never upload, publish or send" diyor — dışarı gönderimi kendisi yasaklıyor. Geçici klasör temizliğinde kullanıcı onayı istiyor.',
+          },
+        ],
+      },
+      {
+        id: 'dikkat',
+        heading: 'DİKKAT gerekçeleri',
+        rows: [
+          {
+            name: 'Genel klasör + harness',
+            info: 'Kurulum ~/.claude/skills/ (genel ayar kuralına aykırı). "Opus max / SendMessage / SendUserFile" Claude Code\'a özgü; OpenCode\'da birebir çalışmaz. "Just do it once the script is approved" onay gevşetmesi. "English only" kuralı Türkçe içerikle çelişiyor.',
+          },
+          {
+            name: 'Lisans gri alanı',
+            info: 'Kod MIT ama depodaki 38 kare + 20 temas sayfası (1.200 kare) adı gizli bir kanalın videolarından çıkarılmış; kareler MIT değil ("style study only"). Ticari/müşteri işinde stil çalışması hukuki gri alan.',
+          },
+          {
+            name: 'Disk riski',
+            info: 'Remotion her bundle\'da public/ (~1,3 GB) kopyalıyor; belgede 60–110 GB temp şişmesi itiraf edilmiş. REMOTION_TMP büyük diske alınmalı.',
+          },
+        ],
+      },
+      {
+        id: 'fayda',
+        heading: 'Sistemimize fayda',
+        rows: [
+          {
+            name: 'Örtüşme ~%90',
+            info: 'cizgi-short (işyeri, Türkçe, kurulu + doğrulanmış) aynı mimari: 3D dünyada 2D karakter, three.js, yerel render, sentez ses, words.json, temas sayfaları, QA, sistem Chrome. Evde Remotion + HyperFrames zaten var.',
+          },
+          {
+            name: 'Farkı',
+            info: '20 short\'tan ölçülmüş stil sayıları (mürekkep kalınlığı, luma, kamera hızı, DOF) + çok ajanlı görünüm-eşleme döngüsü (5 sandbox sahibi + birleştirme + doğrulayıcı). İstenirse ölçüm yöntemi veri olarak okunup yerel sade Türkçe beceriye dönüştürülebilir; kareler ve uzak komutlar alınmadan.',
+          },
+        ],
+      },
+    ],
+    conclusion:
+      'Kurulmadı; sahip kararı "kurma". Türkçe animasyonlu short işi işyerindeki cizgi-short ile yapılır. İleride İngilizce short istenirse ayrı yalıtılmış deneme planı + SkillSpector + onay şartıyla yeniden açılır. Rapor: D:\\zeni\\Ajanlarim\\ciktilar\\2026-11-28_kurucu-guvenlik_claude-animated-shorts-kontrol.md · hatirla ek 36.',
+  },
+  {
     id: 'servet-tesbih-pages-dev',
     title: 'Servet Tesbih Cloudflare Pages — ilk deneme (proje henüz yok, repo hazır)',
     category: 'Uygulama',
