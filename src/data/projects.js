@@ -1,6 +1,7 @@
 // Kişisel kontrol panelinin verisi.
 // Supabase bağlarsan bu liste yedek (fallback) olarak kalır; bağlamazsan doğrudan bu kullanılır.
 // url boş bırakılırsa kart "Link bekleniyor" durumunu gösterir.
+// url dolu her proje AAS panelindeki Sağlık sekmesine otomatik eklenir.
 
 export const projects = [
   {
@@ -27,10 +28,10 @@ export const projects = [
     logo: '/servet-tesbih-logo.jpeg',
     accent: 'amber',
     description:
-      'Premium tesbih ve takı koleksiyonları vitrini. El işçiliği, kişiye özel tasarım ve WhatsApp üzerinden sipariş. KVKK aydınlatma metni yayında; mesafeli satış ve iade metinleri hukuki onay bekliyor.',
-    tags: ['HTML', 'Statik', 'GitHub Pages'],
-    url: 'https://akifgits.github.io/servet-tesbih/',
-    source: 'https://github.com/akifgits/servet',
+      'Premium tesbih ve takı koleksiyonları vitrini. El işçiliği, kişiye özel tasarım ve WhatsApp üzerinden sipariş. Canlı adres tesbih.liveblog365.com; kaynak yedek olarak GitHub’da duruyor.',
+    tags: ['HTML', 'Statik', 'Yedek GitHub'],
+    url: 'https://tesbih.liveblog365.com/',
+    source: 'https://github.com/akifgits/servet-tesbih',
     updated: '2026-11',
   },
   {
@@ -53,12 +54,13 @@ export const projects = [
     type: 'mobil',
     status: 'geliştiriliyor',
     icon: 'phone',
+    logo: '/kurban-mobil-logo.png',
     accent: 'amber',
     description:
       'Saha ekipleri için mobil takip uygulaması. QR ile kayıt okuma, ödeme durumunu anında görme ve çevrimdışı veri girişi.',
     tags: ['Mobil', 'QR', 'Çevrimdışı'],
-    url: '',
-    updated: '2026-10',
+    url: 'https://ckurban.liveblog365.com/mobil.html',
+    updated: '2026-12',
   },
   {
     id: 'bilgi-kasa',
