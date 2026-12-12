@@ -22,9 +22,9 @@ test('bağlantılar geçerli http(s) adresleri', () => {
   }
 })
 
-test('ECC, anydoc, HyperFrames, Remotion ve Marketing Skills kayıtları mevcut', () => {
+test('ECC, anydoc, HyperFrames, Remotion, edge-tts, rea-video, security-audit, last30days, Instagram Agent Skill ve Marketing Skills kayıtları mevcut', () => {
   assert.deepEqual(
     tools.map((tool) => tool.id),
-    ['ecc', 'anydoc', 'hyperframes', 'remotion', 'marketing-skills'],
+    ['ecc', 'anydoc', 'hyperframes', 'remotion', 'edge-tts', 'rea-video', 'security-audit', 'last30days', 'instagram-agent-skill', 'marketing-skills'],
   )
 })

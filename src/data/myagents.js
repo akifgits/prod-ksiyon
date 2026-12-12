@@ -76,6 +76,8 @@ export const myagents = [
       'SkillSpector taramasını anlatır, sonucu birlikte okur',
       'Onaylı yeni ajanı sablonlar/standart-ajan kalıbından kurar',
       'Kurulum yalnız Ajanlarim içine yapılır; genel ayarlara dokunulmaz',
+      'İncelenen her depo ve beceri için altı başlıklı kontrol kararı (5 Aralık incelemeleri)',
+      'Uygun parçaları kurulum yapmadan sıfırdan uyarlama disiplini (5 Aralık)',
     ],
   },
   {
@@ -100,6 +102,11 @@ export const myagents = [
       '3D ürün videosu: HyperFrames + Three.js ile sinematik ürün çekimi, önce durgun kare sonra MP4 (28 Kasım)',
       'WebGL efekt köprüsü: kurulu shader/partikül/animasyon becerileri HyperFrames ve panelde kullanılır (28 Kasım)',
       'Sinematik 3D kitapçığı: cinematic3d karantina kopyası; denetim sonrası beş hazır Look (28 Kasım)',
+      'Konuşma kurgusu (yeni beceri): ham çekimden onaylı kesim listesi ve kelime zamanlı altyazı (5 Aralık)',
+      'Uzun videodan onaylı dikey kesit: puanlı an listesi ve Türkçe döküm (5 Aralık)',
+      'Kaydırmalı gönderide bağlam karesi, kapağı en son yazma ve platform tablosu (5 Aralık)',
+      'Ürün metninde FABE maddeleri, kelime puanlama, iyileştirme kipi ve görsel çekim planı (5 Aralık)',
+      'Yayın sonrası ölçüm: tutma okuma ve kendi kanal ortancasına göre sıralama (5 Aralık)',
     ],
   },
   {
@@ -119,6 +126,13 @@ export const myagents = [
       'Emin olmadığı bilgiyi “doğrulanamadı” diye işaretler',
       'Özet → bulgular → riskler → öneri biçiminde raporlar',
       'Çıktıyı Ajanlarim/ciktilar/ altına tarihli dosya olarak kaydeder',
+      'YouTube araştırması: döküm ve kanal araması, kredi ve onay listesiyle (5 Aralık)',
+      'Sosyal medya araştırması: yorumlar, reklamlar, son gönderiler; bakiye denetimiyle (5 Aralık)',
+      'İş öncesi test: birim ekonomisi hesabı, kurul puanlaması, ters KPI ve reklam kapısı (5 Aralık)',
+      'Kaynak taramada ilgili parça seçimi ve evet/hayır/metinde yok ölçütleri (5 Aralık)',
+      'Sıralı araç listesi ve kanal sağlık raporu; giriş ve toplu kazıma yok (5 Aralık)',
+      'Rakip tablosunda site durumu ve reklam etiketi işaretleri (5 Aralık)',
+      'Kapsama kuralı: veri yok ceza almaz, yüzde 60 altı kapsamada başlık hükmü yok (5 Aralık)',
     ],
   },
   {
@@ -157,6 +171,8 @@ export const myagents = [
       'Mali müşavire gidecek özet tabloyu hazırlar',
       'Takip yazışmaları için cevap taslakları yazar',
       'Onaysız hiçbir belgeyi gönderilmiş saymaz; “gönderildi” demez',
+      'Kapsama kuralı: geçti/kaldı/veri yok durumu, yüzde 60 altı kapsamada genel hüküm yok (5 Aralık)',
+      'İleriye dönük birim ekonomisi testi Rakip ajanının İş öncesi test grubunda yapılır (5 Aralık)',
     ],
   },
 ]

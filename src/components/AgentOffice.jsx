@@ -10,6 +10,9 @@ export default function AgentOffice() {
   const [apiError, setApiError] = useState('')
   const [configured, setConfigured] = useState(null)
   const selected = agents.find((agent) => agent.id === selectedId) || agents[0]
+  const localCount = agents.filter((agent) => agent.scope === 'yerel').length
+  const globalCount = agents.length - localCount
+  const isLocal = selected.scope === 'yerel'
 
   useEffect(() => {
     let active = true
@@ -29,7 +32,7 @@ export default function AgentOffice() {
   async function submitTask(event) {
     event.preventDefault()
     const clean = task.trim()
-    if (!clean || busy) return
+    if (!clean || busy || isLocal) return
     setBusy(true)
     setReply('')
     setApiError('')
@@ -57,12 +60,12 @@ export default function AgentOffice() {
       <div className="converter-head">
         <h2 id="ofis-baslik">Ajan Ofisi</h2>
         <p>
-          {agents.length} uzman ajan tüm projelerinizde hazır. Bir masaya tıklayarak görevini ve
-          nasıl çağrılacağını görebilirsiniz.
+          {globalCount} global ajan ve {localCount} yerel ajan birlikte listeleniyor. Bir masaya
+          tıklayarak görevini ve nasıl çağrılacağını görebilirsiniz.
         </p>
         <span className="office-online">
           <span className="office-pulse" aria-hidden="true" />
-          {agents.length} ajan çevrimiçi
+          {agents.length} ajan · {globalCount} global · {localCount} yerel
         </span>
       </div>
 
@@ -108,7 +111,10 @@ export default function AgentOffice() {
                 <span className="person-body" />
               </span>
               <span className="desk-surface" aria-hidden="true" />
-              <span className="desk-label">{agent.name}</span>
+              <span className="desk-label">
+                {agent.name}
+                {agent.scope === 'yerel' ? ' · yerel' : ''}
+              </span>
             </button>
           ))}
         </div>
@@ -150,19 +156,30 @@ export default function AgentOffice() {
           <p className="agent-file">
             Tanım dosyası: <code>{selected.file}</code>
           </p>
+          {selected.office && (
+            <p className="agent-file">
+              Ofis karşılığı: <code>{selected.office}</code>
+            </p>
+          )}
         </div>
       </div>
 
       <form className="agent-task" onSubmit={submitTask}>
         <div className="agent-task-head">
-          <h3>{selected.name} — Görev ver</h3>
+          <h3>{selected.name} — {isLocal ? 'Yerel ajan' : 'Görev ver'}</h3>
           <span className="agent-task-note">
-            Yazdığınız metin {selected.name} ajanının talimatlarıyla birlikte dış model API'sine
-            gönderilir. Gizli bilgi yazmayın.
+            {isLocal
+              ? 'Bu yerel ajan kopyala-yapıştır ile çalışır; site üzerinden görev gönderimi yapılmaz.'
+              : `Yazdığınız metin ${selected.name} ajanının talimatlarıyla birlikte dış model API'sine gönderilir. Gizli bilgi yazmayın.`}
           </span>
         </div>
 
-        {configured === false && (
+        {isLocal ? (
+          <p className="notice" role="status">
+            Yerel ajanlar OpenCode ya da Claude/ChatGPT sohbetinde çalışır. Model çağrısı bu
+            siteden yapılmaz; ilgili AGENT.md dosyasını Ajanlarım sekmesinden açın.
+          </p>
+        ) : configured === false && (
           <p className="notice" role="status">
             Şimdilik ajanlar OpenCode içinde çalışıyor; site üzerinden model çağrısı kapalı.
             İsterseniz sunucunun <code>.env</code> dosyasına <code>AGENT_API_KEY</code> ekleyerek
@@ -180,11 +197,11 @@ export default function AgentOffice() {
           placeholder={`${selected.name} ajanına bir görev yazın...`}
           rows={3}
           maxLength={4000}
-          disabled={configured === false}
+          disabled={configured === false || isLocal}
         />
 
         <div className="agent-task-actions">
-          <button className="btn btn--primary" type="submit" disabled={busy || !task.trim() || configured === false}>
+          <button className="btn btn--primary" type="submit" disabled={busy || !task.trim() || configured === false || isLocal}>
             <Send size={15} aria-hidden="true" />
             {busy ? 'Gönderiliyor…' : 'Gönder'}
           </button>

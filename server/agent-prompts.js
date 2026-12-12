@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { tools } from '../src/data/tools.js'
+import { mcps } from '../src/data/mcps.js'
 
 export const AGENT_IDS = ['mudur', 'guvenlik', 'tasarimci', 'reklam', 'arastirmaci', 'kod']
 
@@ -13,6 +15,28 @@ const fallback = {
   kod: 'Sen KOD ajanısın, uzman kodlamacısın. Proje talimatlarını önce oku, en küçük doğru değişikliği yap, test/build/lint çalıştır. Sır yazma, testleri kapatma, riskli adımda onay iste; kısa Türkçe rapor ver.',
 }
 
+function buildToolContext() {
+  const toolLines = tools
+    .map((tool) => `- ${tool.name}: ${tool.tagline}. Durum: ${tool.status}. ${tool.facts[0] || ''}`)
+    .join('\n')
+  const mcpLines = mcps
+    .map((mcp) => `- ${mcp.name}: ${mcp.purpose}. Durum: ${mcp.status}. Araç: ${mcp.tools}. ${mcp.note}`)
+    .join('\n')
+  return [
+    '',
+    'KULLANILABİLİR ARAÇLAR VE MCP SUNUCULARI (panel bilgisi):',
+    toolLines,
+    mcpLines,
+    'Bu listedeki araçları bu web panelinden çalıştıramazsın; panel yalnız metin üretir. Gerçek çağrı için OpenCode oturumunda ilgili skill ya da MCP aracını kullan. GitHub MCP kişisel erişim kodu bekliyor.',
+  ].join('\n')
+}
+
+const TOOL_CONTEXT = buildToolContext()
+
+function withToolContext(prompt) {
+  return `${prompt.trim()}\n${TOOL_CONTEXT}`
+}
+
 /** Global OpenCode ajan dosyasını okur; yoksa paket içindeki kısa sürümü kullanır. */
 export function loadSystemPrompt(agentId) {
   if (!AGENT_IDS.includes(agentId)) {
@@ -22,9 +46,9 @@ export function loadSystemPrompt(agentId) {
   try {
     const text = fs.readFileSync(file, 'utf8')
     const body = text.replace(/^---[\s\S]*?---\s*/, '').trim()
-    if (body) return body
+    if (body) return withToolContext(body)
   } catch {
     // Global dosya yoksa aşağıdaki yedek prompt kullanılır.
   }
-  return fallback[agentId]
+  return withToolContext(fallback[agentId])
 }

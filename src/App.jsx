@@ -5,6 +5,8 @@ import Converter from './components/Converter.jsx'
 import ToolsInfo from './components/ToolsInfo.jsx'
 import AgentOffice from './components/AgentOffice.jsx'
 import MyAgents from './components/MyAgents.jsx'
+import SkillsBoard from './components/SkillsBoard.jsx'
+import Health from './components/Health.jsx'
 import Research from './components/Research.jsx'
 import Todos from './components/Todos.jsx'
 import Outputs from './components/Outputs.jsx'
@@ -88,8 +90,8 @@ export default function App() {
               <img src="/aas-ikon.jpg" alt="" className="brand-logo" />
             </span>
             <div>
-              <p className="brand-name">AAS</p>
-              <p className="brand-sub">Kişisel kontrol paneli</p>
+              <p className="brand-name">AI PRODUCTION STUDIO</p>
+              <p className="brand-sub">Prodüksiyon Kontrol Merkezi</p>
             </div>
           </div>
           <button
@@ -106,7 +108,7 @@ export default function App() {
         <section className="intro" aria-labelledby="intro-baslik">
           <p className="eyebrow">ÇALIŞMA ALANI / 01</p>
           <h1 id="intro-baslik">
-            Hazırladıklarım, <span>tek ekranda.</span>
+            Prodüksiyon planları, <span>tek ekranda.</span>
           </h1>
           <p className="intro-text">
             Mobil uygulamalarım, web sayfalarım ve küçük araçlarım. Birini seçip doğrudan açabilir,
@@ -159,6 +161,24 @@ export default function App() {
             onClick={() => setView('ajanlarim')}
           >
             Ajanlarım
+          </button>
+          <button
+            className={`view-tab${view === 'skills' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'skills'}
+            onClick={() => setView('skills')}
+          >
+            Skills
+          </button>
+          <button
+            className={`view-tab${view === 'saglik' ? ' is-active' : ''}`}
+            type="button"
+            role="tab"
+            aria-selected={view === 'saglik'}
+            onClick={() => setView('saglik')}
+          >
+            Sağlık
           </button>
           <button
             className={`view-tab${view === 'arastirmalar' ? ' is-active' : ''}`}
@@ -282,6 +302,10 @@ export default function App() {
             <AgentOffice />
           ) : view === 'ajanlarim' ? (
             <MyAgents />
+          ) : view === 'skills' ? (
+            <SkillsBoard />
+          ) : view === 'saglik' ? (
+            <Health />
           ) : view === 'arastirmalar' ? (
             <Research />
           ) : view === 'yapilacaklar' ? (
@@ -292,7 +316,7 @@ export default function App() {
         </main>
 
         <footer className="footer">
-          <span>AAS / CONTROL DECK</span>
+          <span>AI PRODUCTION STUDIO / CONTROL DECK</span>
           <span>Yerel veri veya Supabase · {new Date().getFullYear()}</span>
         </footer>
       </div>

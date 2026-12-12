@@ -5,8 +5,12 @@ import {
   Clapperboard,
   FileText,
   Github,
+  Instagram,
   Megaphone,
+  Mic,
   Monitor,
+  Newspaper,
+  Shield,
   Sparkles,
   Video,
   Workflow,
@@ -14,7 +18,7 @@ import {
 import { mcps } from '../data/mcps.js'
 import { tools } from '../data/tools.js'
 
-const icons = { sparkles: Sparkles, file: FileText, video: Video, megaphone: Megaphone, clapperboard: Clapperboard }
+const icons = { sparkles: Sparkles, file: FileText, video: Video, megaphone: Megaphone, clapperboard: Clapperboard, mic: Mic, shield: Shield, newspaper: Newspaper, instagram: Instagram }
 const mcpIcons = {
   book: BookOpen,
   monitor: Monitor,
@@ -29,10 +33,10 @@ export default function ToolsInfo() {
       <div className="converter-head">
         <h2 id="araclar-baslik">Kullandığım araçlar</h2>
         <p>
-          Projelerimde işimi kolaylaştıran beş araç: kodlama ajanı için ECC, doküman dönüştürme
+          Projelerimde işimi kolaylaştıran on araç: kodlama ajanı için ECC, doküman dönüştürme
           için anydoc, HTML’den video üretmek için HyperFrames, React ile programatik video için
-          Remotion ve pazarlama becerileri için Marketing Skills. Hepsi tüm projelerimde
-          kullanılabilir durumda. Alt bölümde OpenCode’a eklediğim MCP sunucuları listeleniyor.
+          Remotion, online TTS + SRT için edge-tts, referans video analizi için rea-video, tam güvenlik denetimi için security-audit, son 30 gün araştırması için last30days, Instagram içeriği için Instagram Agent Skill ve pazarlama becerileri için Marketing Skills.
+          Hepsi tüm projelerimde kullanılabilir durumda. Alt bölümde OpenCode’a eklediğim MCP sunucuları listeleniyor.
         </p>
       </div>
 

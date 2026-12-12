@@ -1,57 +1,40 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import fs from 'node:fs'
-import path from 'node:path'
 import { projects, typeLabels, statusLabels } from '../src/data/projects.js'
 
-const publicDir = path.resolve('public')
+const EXPECTED_IDS = [
+  'cati-kurban-tanitim',
+  'social-reels-dizisi',
+  '2d-karakter-animasyonu',
+  'kurumsal-storyboard',
+]
 
 test('projeler benzersiz id ve geçerli alanlara sahip', () => {
   const ids = projects.map((item) => item.id)
   assert.equal(new Set(ids).size, ids.length, 'id tekrarı var')
 
   for (const item of projects) {
-    assert.ok(item.title && item.description, `${item.id}: başlık/açıklama eksik`)
+    assert.ok(item.id && item.title && item.description, `${item.id}: alan eksik`)
     assert.ok(typeLabels[item.type], `${item.id}: bilinmeyen tür ${item.type}`)
     assert.ok(statusLabels[item.status], `${item.id}: bilinmeyen durum ${item.status}`)
-    assert.ok(item.url === '' || /^https?:\/\//.test(item.url), `${item.id}: geçersiz url`)
-    assert.ok(
-      item.source === undefined || /^https?:\/\//.test(item.source),
-      `${item.id}: geçersiz kaynak url`,
-    )
+    assert.ok(item.brief, `${item.id}: brief eksik`)
+    assert.ok(item.targetDuration, `${item.id}: hedef süre eksik`)
+    assert.ok(item.format, `${item.id}: format eksik`)
+    assert.ok(item.tags && item.tags.length > 0, `${item.id}: etiket eksik`)
+    assert.ok(item.updated, `${item.id}: güncelleme tarihi eksik`)
   }
 })
 
-test('kart logoları public klasöründe mevcut', () => {
-  const withLogo = projects.filter((item) => item.logo)
-  assert.ok(withLogo.length >= 2, 'en az iki proje logo kullanmalı')
-  for (const item of withLogo) {
-    const file = path.join(publicDir, path.basename(item.logo))
-    assert.ok(fs.existsSync(file), `${item.logo} bulunamadı`)
+test('hisse ve fiyat alanları yoktur (V1.0 kapsamında kullanılmaz)', () => {
+  for (const item of projects) {
+    assert.ok(!('fiyat' in item), `${item.id}: fiyat alanı olmamalı`)
+    assert.ok(!('hisse' in item), `${item.id}: hisse alanı olmamalı`)
   }
 })
 
-test('Bilgi Kasası mobil uygulaması kayıtlı', () => {
-  const item = projects.find((entry) => entry.id === 'bilgi-kasa')
-  assert.ok(item, 'Bilgi Kasası kaydı yok')
-  assert.equal(item.type, 'mobil')
-  assert.equal(item.url, 'https://bilgi-kasa.ai.studio/')
-  assert.equal(item.logo, '/bilgi-kasa-logo.png')
-})
-
-test('ÇATI Kurban ön sayfası kaynak ve canlı link ile kayıtlı', () => {
-  const item = projects.find((entry) => entry.id === 'cati-kurban-landing')
-  assert.ok(item, 'ön sayfa kaydı yok')
-  assert.equal(item.url, 'https://aas.liveblog365.com/')
-  assert.equal(item.source, 'https://github.com/akifgits/cati-kurban-web-site')
-  assert.equal(item.logo, '/cati-kurban-logo.png')
-})
-
-test('Servet Tesbih vitrini canlı link ve logo ile kayıtlı', () => {
-  const item = projects.find((entry) => entry.id === 'servet-tesbih')
-  assert.ok(item, 'Servet Tesbih kaydı yok')
-  assert.equal(item.type, 'web')
-  assert.equal(item.status, 'aktif')
-  assert.equal(item.url, 'https://akifgits.github.io/servet-tesbih/')
-  assert.equal(item.logo, '/servet-tesbih-logo.jpeg')
+test('12-ajan prodüksiyon akışına uygun örnek projeler kayıtlı', () => {
+  const ids = projects.map((item) => item.id)
+  for (const expected of EXPECTED_IDS) {
+    assert.ok(ids.includes(expected), `${expected} projesi eksik`)
+  }
 })
